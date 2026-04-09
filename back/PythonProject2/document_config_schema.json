@@ -1,0 +1,336 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "法律文书配置规范",
+    "description": "定义法律文书的字段、验证规则、法律效力要素和交互式问答流程",
+    "type": "object",
+    "required": [
+        "document_type",
+        "document_name",
+        "version",
+        "fields",
+        "legal_validity",
+        "workflow"
+    ],
+    "properties": {
+        "document_type": {
+            "type": "string",
+            "description": "文书类型标识符（kebab-case）",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "examples": [
+                "rental-contract",
+                "divorce-agreement",
+                "will"
+            ]
+        },
+        "document_name": {
+            "type": "string",
+            "description": "文书中文名称",
+            "examples": [
+                "租赁合同",
+                "离婚协议书",
+                "遗嘱"
+            ]
+        },
+        "version": {
+            "type": "string",
+            "description": "配置版本号（语义化版本）",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "examples": [
+                "1.0.0"
+            ]
+        },
+        "description": {
+            "type": "string",
+            "description": "文书描述"
+        },
+        "category": {
+            "type": "string",
+            "description": "文书分类",
+            "enum": [
+                "合同类",
+                "协议类",
+                "遗嘱类",
+                "委托类",
+                "声明类",
+                "其他"
+            ]
+        },
+        "template_file": {
+            "type": "string",
+            "description": "Word模板文件路径（相对于templates目录）",
+            "examples": [
+                "rental_contract.docx"
+            ]
+        },
+        "fields": {
+            "type": "object",
+            "description": "文书字段定义",
+            "patternProperties": {
+                "^[a-z][a-z0-9_]*$": {
+                    "type": "object",
+                    "required": [
+                        "label",
+                        "type"
+                    ],
+                    "properties": {
+                        "label": {
+                            "type": "string",
+                            "description": "字段显示名称"
+                        },
+                        "type": {
+                            "type": "string",
+                            "description": "字段数据类型",
+                            "enum": [
+                                "text",
+                                "number",
+                                "date",
+                                "select",
+                                "multiline",
+                                "phone",
+                                "id_card",
+                                "address",
+                                "money"
+                            ]
+                        },
+                        "required": {
+                            "type": "boolean",
+                            "description": "是否必填",
+                            "default": false
+                        },
+                        "default": {
+                            "description": "默认值"
+                        },
+                        "placeholder": {
+                            "type": "string",
+                            "description": "输入提示"
+                        },
+                        "description": {
+                            "type": "string",
+                            "description": "字段说明"
+                        },
+                        "example": {
+                            "type": "string",
+                            "description": "示例值"
+                        },
+                        "validation": {
+                            "type": "object",
+                            "description": "验证规则",
+                            "properties": {
+                                "pattern": {
+                                    "type": "string",
+                                    "description": "正则表达式"
+                                },
+                                "min": {
+                                    "type": "number",
+                                    "description": "最小值（数字）或最小长度（文本）"
+                                },
+                                "max": {
+                                    "type": "number",
+                                    "description": "最大值（数字）或最大长度（文本）"
+                                },
+                                "options": {
+                                    "type": "array",
+                                    "description": "选项列表（用于select类型）",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "custom": {
+                                    "type": "string",
+                                    "description": "自定义验证函数名"
+                                }
+                            }
+                        },
+                        "depends_on": {
+                            "type": "array",
+                            "description": "依赖的其他字段",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "conditional": {
+                            "type": "object",
+                            "description": "条件显示规则",
+                            "properties": {
+                                "field": {
+                                    "type": "string",
+                                    "description": "依赖字段名"
+                                },
+                                "operator": {
+                                    "type": "string",
+                                    "enum": [
+                                        "equals",
+                                        "not_equals",
+                                        "contains",
+                                        "greater_than",
+                                        "less_than"
+                                    ],
+                                    "description": "比较运算符"
+                                },
+                                "value": {
+                                    "description": "比较值"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "legal_validity": {
+            "type": "object",
+            "description": "法律效力要素",
+            "properties": {
+                "required_elements": {
+                    "type": "array",
+                    "description": "必需的法律要素",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "element",
+                            "description"
+                        ],
+                        "properties": {
+                            "element": {
+                                "type": "string",
+                                "description": "要素名称",
+                                "examples": [
+                                    "当事人信息",
+                                    "签名",
+                                    "日期",
+                                    "见证人"
+                                ]
+                            },
+                            "description": {
+                                "type": "string",
+                                "description": "要素说明"
+                            },
+                            "fields": {
+                                "type": "array",
+                                "description": "关联的字段名",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "validation_rule": {
+                                "type": "string",
+                                "description": "验证规则描述"
+                            }
+                        }
+                    }
+                },
+                "format_requirements": {
+                    "type": "array",
+                    "description": "格式规范要求",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "requirement": {
+                                "type": "string",
+                                "description": "要求描述"
+                            },
+                            "severity": {
+                                "type": "string",
+                                "enum": [
+                                    "error",
+                                    "warning",
+                                    "info"
+                                ],
+                                "description": "严重程度"
+                            }
+                        }
+                    }
+                },
+                "legal_risks": {
+                    "type": "array",
+                    "description": "法律风险提示",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "workflow": {
+            "type": "object",
+            "description": "交互式问答流程配置",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "description": "问答步骤",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "step_id",
+                            "title",
+                            "fields"
+                        ],
+                        "properties": {
+                            "step_id": {
+                                "type": "string",
+                                "description": "步骤标识符"
+                            },
+                            "title": {
+                                "type": "string",
+                                "description": "步骤标题"
+                            },
+                            "description": {
+                                "type": "string",
+                                "description": "步骤说明"
+                            },
+                            "fields": {
+                                "type": "array",
+                                "description": "本步骤涉及的字段",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "skip_if": {
+                                "type": "object",
+                                "description": "跳过条件",
+                                "properties": {
+                                    "field": {
+                                        "type": "string"
+                                    },
+                                    "operator": {
+                                        "type": "string"
+                                    },
+                                    "value": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "completion_message": {
+                    "type": "string",
+                    "description": "完成提示信息"
+                }
+            }
+        },
+        "metadata": {
+            "type": "object",
+            "description": "元数据",
+            "properties": {
+                "author": {
+                    "type": "string",
+                    "description": "配置作者"
+                },
+                "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "创建时间"
+                },
+                "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "更新时间"
+                },
+                "tags": {
+                    "type": "array",
+                    "description": "标签",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

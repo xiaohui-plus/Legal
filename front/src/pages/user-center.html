@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 法律AI助手</title>
+
+    <!-- 全局样式 -->
+    <link rel="stylesheet" href="../css/global-styles.css">
+
+    <!-- 全局配置（必须最先加载） -->
+    <script src="../js/config.js"></script>
+    <script src="../js/personal-center-api.js"></script>
+    <script src="../js/user-center.js"></script>
+    <script src="../js/user-center-modules.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: #f7f8fa;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 主容器 */
+        .user-center-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 左侧导航 */
+        .user-center-sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 头部 */
+        .user-center-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
+            flex-shrink: 0;
+        }
+
+        .user-center-title {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fbbf24;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.3);
+            border: 3px solid #ffffff;
+            transition: all 0.3s;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.4);
+        }
+
+        .user-avatar:hover .avatar-overlay {
+            opacity: 1;
+        }
+
+        .avatar-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 50%;
+            font-size: 12px;
+            color: white;
+        }
+
+        .avatar-upload-input {
+            display: none;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .user-role {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 10px;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        /* 导航菜单 */
+        .user-center-nav {
+            flex: 1;
+            padding: 16px 12px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f1f5f9;
+        }
+
+        /* 自定义滚动条样式 */
+        .user-center-nav::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .user-center-nav::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+
+        .user-center-nav::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+            transition: background 0.2s;
+        }
+
+        .user-center-nav::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 4px;
+            color: #4b5563;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: #fbbf24;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.3);
+        }
+
+        .nav-item-icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* 底部操作 */
+        .user-center-footer {
+            padding: 16px;
+            border-top: 1px solid #e5e7eb;
+            flex-shrink: 0;
+            background: #f8fafc;
+        }
+
+        .footer-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #f3f4f6;
+            color: #4b5563;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .footer-btn:hover {
+            background: #e5e7eb;
+        }
+
+        /* 右侧内容区 */
+        .user-center-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 内容头部 */
+        .content-header {
+            padding: 24px 32px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .content-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .content-header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* 内容主体 */
+        .content-body {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 #f1f5f9;
+        }
+
+        /* 自定义滚动条样式 */
+        .content-body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-body::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        .content-body::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .content-body::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 加载状态 */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #1e40af;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #dbeafe;
+            border-top-color: #1e40af;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state-text {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .empty-state-hint {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .user-center-sidebar {
+                width: 100%;
+                position: fixed;
+                left: -100%;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s;
+            }
+
+            .user-center-sidebar.mobile-open {
+                left: 0;
+            }
+
+            .content-header {
+                padding: 16px 20px;
+            }
+
+            .content-body {
+                padding: 20px;
+            }
+        }
+
+        /* 法律工具箱样式 */
+        .tools-container {
+            padding: 20px 0;
+        }
+
+        .tools-category {
+            margin-bottom: 40px;
+        }
+
+        .tools-category-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .tool-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .tool-card:hover {
+            border-color: #1e40af;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .tool-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .tool-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .tool-desc {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* 工具模态框样式 */
+        .tool-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tool-modal.show {
+            opacity: 1;
+        }
+
+        .tool-modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .tool-modal-content {
+            position: relative;
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .tool-modal-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tool-modal-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .tool-modal-icon {
+            font-size: 24px;
+        }
+
+        .tool-modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .tool-modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .tool-modal-body {
+            padding: 24px;
+            max-height: calc(80vh - 80px);
+            overflow-y: auto;
+        }
+
+        /* 表单样式 */
+        .tool-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #1e40af;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .btn-calculate {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.4);
+        }
+
+        /* 结果样式 */
+        .form-result {
+            margin-top: 20px;
+        }
+
+        .result-success {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .result-success h4 {
+            color: #166534;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #dcfce7;
+            font-size: 14px;
+        }
+
+        .result-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .result-item.highlight {
+            font-weight: 600;
+            color: #166534;
+            font-size: 16px;
+            padding-top: 12px;
+            margin-top: 8px;
+            border-top: 2px solid #86efac;
+        }
+
+        .result-note {
+            margin-top: 12px;
+            padding: 12px;
+            background: #fef3c7;
+            border-left: 3px solid #f59e0b;
+            font-size: 13px;
+            color: #92400e;
+            line-height: 1.5;
+        }
+
+        .result-error {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            padding: 12px;
+            color: #991b1b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="user-center-container">
+        <!-- 左侧导航 -->
+        <div class="user-center-sidebar" id="sidebar">
+            <!-- 头部 -->
+            <div class="user-center-header">
+                <div class="user-center-title">
+                    <div class="user-avatar" onclick="triggerAvatarUpload()" title="点击上传头像">
+                        <span id="avatarPlaceholder">👤</span>
+                        <img id="avatarImage" style="display: none;" alt="用户头像">
+                        <div class="avatar-overlay">
+                            <span>📷 更换</span>
+                        </div>
+                    </div>
+                    <input type="file" id="avatarUploadInput" class="avatar-upload-input"
+                        accept="image/jpeg,image/png,image/jpg,image/webp" onchange="handleAvatarUpload(event)">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">用户</div>
+                        <span class="user-role">
+                            <img src="../images/logo.png" style="width: 16px; height: 16px; border-radius: 3px; vertical-align: middle; margin-right: 4px;"> 法律顾问
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 导航菜单 -->
+            <nav class="user-center-nav">
+                <a href="#" class="nav-item active" data-module="consultations"
+                    onclick="switchModule(event, 'consultations')">
+                    <span class="nav-item-icon">💬</span>
+                    <span class="nav-item-text">咨询历史</span>
+                </a>
+                <a href="#" class="nav-item" data-module="documents" onclick="switchModule(event, 'documents')">
+                    <span class="nav-item-icon">📄</span>
+                    <span class="nav-item-text">文书库</span>
+                </a>
+                <a href="#" class="nav-item" data-module="evidence" onclick="switchModule(event, 'evidence')">
+                    <span class="nav-item-icon">📎</span>
+                    <span class="nav-item-text">证据清单</span>
+                </a>
+                <a href="#" class="nav-item" data-module="favorites" onclick="switchModule(event, 'favorites')">
+                    <span class="nav-item-icon">⭐</span>
+                    <span class="nav-item-text">收藏夹</span>
+                </a>
+                <a href="#" class="nav-item" data-module="tools" onclick="switchModule(event, 'tools')">
+                    <span class="nav-item-icon">🔧</span>
+                    <span class="nav-item-text">法律工具</span>
+                </a>
+                <a href="#" class="nav-item" data-module="security" onclick="switchModule(event, 'security')">
+                    <span class="nav-item-icon">🔒</span>
+                    <span class="nav-item-text">安全设置</span>
+                </a>
+            </nav>
+
+            <!-- 底部操作 -->
+            <div class="user-center-footer">
+                <button class="footer-btn" onclick="backToHome()">
+                    <span>🏠</span>
+                    <span>返回首页</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 右侧内容区 -->
+        <div class="user-center-content">
+            <!-- 内容头部 -->
+            <div class="content-header">
+                <h2 id="contentTitle">咨询历史</h2>
+                <p id="contentDesc">查看和管理您的法律咨询记录</p>
+            </div>
+
+            <!-- 内容主体 -->
+            <div class="content-body" id="contentBody">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>加载中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentModule = 'consultations';
+        let currentUser = null;
+
+        // 页面初始化
+        function init() {
+            checkLoginStatus();
+            loadModule('consultations');
+        }
+
+        // 检查登录状态
+        function checkLoginStatus() {
+            // 使用统一的getToken函数（如果存在）
+            const token = (typeof getToken === 'function' ? getToken() : null) ||
+                localStorage.getItem('token') ||
+                localStorage.getItem('access_token');
+            const user = localStorage.getItem('user');
+
+            if (token && user) {
+                try {
+                    currentUser = JSON.parse(user);
+                    document.getElementById('userName').textContent = currentUser.username || '用户';
+
+                    // 加载用户头像（不阻塞页面）
+                    loadUserAvatar();
+                } catch (e) {
+                    console.error('解析用户信息失败:', e);
+                }
+            } else {
+                // 游客模式：直接进入，不显示登录提示
+                console.log('进入游客模式');
+                currentUser = null;
+                document.getElementById('userName').textContent = '游客';
+            }
+        }
+
+        // 加载用户头像
+        async function loadUserAvatar() {
+            try {
+                // 使用统一的getToken函数（如果存在）
+                const token = (typeof getToken === 'function' ? getToken() : null) ||
+                    localStorage.getItem('token') ||
+                    localStorage.getItem('access_token');
+
+                if (!token) {
+                    console.log('未找到token，跳过加载头像');
+                    return;
+                }
+
+                const response = await fetch('http://localhost:8001/api/v1/auth/me', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.status === 401) {
+                    console.log('Token已过期，跳过加载头像');
+                    return;
+                }
+
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.code === 200 && result.data.avatar_url) {
+                        displayAvatar(result.data.avatar_url);
+                    }
+                }
+            } catch (error) {
+                console.error('加载头像失败:', error);
+                // 不要因为头像加载失败而影响页面其他功能
+            }
+        }
+
+        // 显示头像
+        function displayAvatar(avatarUrl) {
+            const placeholder = document.getElementById('avatarPlaceholder');
+            const avatarImage = document.getElementById('avatarImage');
+
+            if (avatarUrl) {
+                avatarImage.src = avatarUrl;
+                avatarImage.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else {
+                avatarImage.style.display = 'none';
+                placeholder.style.display = 'flex';
+            }
+        }
+
+        // 触发头像上传
+        function triggerAvatarUpload() {
+            document.getElementById('avatarUploadInput').click();
+        }
+
+        // 处理头像上传
+        async function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // 验证文件类型
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('只支持 JPG、PNG、WEBP 格式的图片');
+                return;
+            }
+
+            // 验证文件大小（最大5MB）
+            const maxSize = 5 * 1024 * 1024;
+            if (file.size > maxSize) {
+                alert('图片大小不能超过 5MB');
+                return;
+            }
+
+            // 显示加载提示
+            const placeholder = document.getElementById('avatarPlaceholder');
+            placeholder.textContent = '⏳';
+
+            try {
+                const token = localStorage.getItem('token');
+                const formData = new FormData();
+                formData.append('file', file);
+
+                const response = await fetch('http://localhost:8001/api/v1/user/avatar/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.code === 200) {
+                    // 上传成功，显示新头像
+                    displayAvatar(result.data.avatar_url);
+
+                    // 更新本地存储的用户信息
+                    if (currentUser) {
+                        currentUser.avatar_url = result.data.avatar_url;
+                        localStorage.setItem('user', JSON.stringify(currentUser));
+                    }
+
+                    alert('✅ 头像上传成功！');
+                } else {
+                    throw new Error(result.message || '上传失败');
+                }
+            } catch (error) {
+                console.error('上传头像失败:', error);
+                alert('❌ 上传失败: ' + error.message);
+                placeholder.textContent = '👤';
+            }
+        }
+
+        // 切换模块
+        function switchModule(event, moduleName) {
+            event.preventDefault();
+
+            // 更新导航状态
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // 加载模块
+            loadModule(moduleName);
+        }
+
+        // 加载模块
+        function loadModule(moduleName) {
+            currentModule = moduleName;
+
+            // 更新标题
+            const titles = {
+                'consultations': { title: '咨询历史', desc: '查看和管理您的法律咨询记录' },
+                'documents': { title: '文书库', desc: '管理您的法律文书和合同文档' },
+                'evidence': { title: '证据清单', desc: '上传和管理案件相关的证据材料' },
+                'favorites': { title: '收藏夹', desc: '查看您收藏的法律法规和案例' },
+                'tools': { title: '法律工具', desc: '使用各种法律计算器和辅助工具' },
+                'security': { title: '安全设置', desc: '管理您的账号安全和隐私设置' }
+            };
+
+            const moduleInfo = titles[moduleName];
+            document.getElementById('contentTitle').textContent = moduleInfo.title;
+            document.getElementById('contentDesc').textContent = moduleInfo.desc;
+
+            // 显示加载状态
+            const contentBody = document.getElementById('contentBody');
+            contentBody.innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>加载中...</p>
+                </div>
+            `;
+
+            // 根据模块名称加载对应内容
+            setTimeout(() => {
+                switch (moduleName) {
+                    case 'consultations':
+                        loadConsultations();
+                        break;
+                    case 'documents':
+                        loadDocuments();
+                        break;
+                    case 'evidence':
+                        loadEvidence();
+                        break;
+                    case 'favorites':
+                        loadFavorites();
+                        break;
+                    case 'tools':
+                        loadTools();
+                        break;
+                    case 'security':
+                        loadSecurity();
+                        break;
+                }
+            }, 500);
+        }
+
+        // 返回首页
+        function backToHome() {
+            window.location.href = 'professional.html';
+        }
+
+        // 页面加载完成后初始化
+        window.addEventListener('load', init);
+    </script>
+
+    <!-- 核心脚本 - 统一API客户端 -->
+    <script src="../js/api-client.js"></script>
+    <script src="../js/api-services.js"></script>
+    <script src="../js/ui-components.js"></script>
+</body>
+
+</html>

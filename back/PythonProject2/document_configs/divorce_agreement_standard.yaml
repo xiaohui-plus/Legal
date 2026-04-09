@@ -1,0 +1,422 @@
+# 离婚协议书配置（政务标准版）
+# 符合国家政务公文标准，婚姻登记窗口可直接递交
+
+document_type: "divorce_agreement_standard"
+document_name: "离婚协议书"
+version: "2.0"
+standard: "国家政务公文标准"
+
+# 页面设置
+page_settings:
+  paper_size: "A4"
+  orientation: "portrait"
+  margins:
+    top: 3.7
+    bottom: 3.5
+    left: 2.8
+    right: 2.6
+  header: 1.5
+  footer: 2.5
+  binding: "left"
+  duplex: false  # 离婚协议书建议单面打印
+
+# 字体设置
+font_settings:
+  default_font: "仿宋_GB2312"
+  default_size: 15
+  title_font: "黑体"
+  title_size: 15
+  subtitle_font: "楷体_GB2312"
+  subtitle_size: 15
+  number_font: "Times New Roman"
+
+# 段落设置
+paragraph_settings:
+  alignment: "justify"
+  first_line_indent: 2
+  space_before: 0
+  space_after: 0
+  line_spacing: 28
+  chars_per_line: 28
+  lines_per_page: 22
+
+# 文书字段定义
+fields:
+  # 甲方（男方）信息
+  - name: "party_a_name"
+    label: "甲方（男方）姓名"
+    type: "text"
+    required: true
+
+  - name: "party_a_gender"
+    label: "性别"
+    type: "select"
+    required: true
+    default: "男"
+    options:
+      - value: "男"
+        label: "男"
+
+  - name: "party_a_nation"
+    label: "民族"
+    type: "text"
+    required: true
+    default: "汉族"
+
+  - name: "party_a_birth_date"
+    label: "出生年月日"
+    type: "date"
+    required: true
+
+  - name: "party_a_id_number"
+    label: "公民身份号码"
+    type: "text"
+    required: true
+    validation:
+      pattern: "^[0-9]{17}[0-9X]$"
+      message: "请输入正确的身份证号码"
+
+  - name: "party_a_address"
+    label: "住址"
+    type: "text"
+    required: true
+
+  - name: "party_a_phone"
+    label: "联系电话"
+    type: "text"
+    required: true
+
+  # 乙方（女方）信息
+  - name: "party_b_name"
+    label: "乙方（女方）姓名"
+    type: "text"
+    required: true
+
+  - name: "party_b_gender"
+    label: "性别"
+    type: "select"
+    required: true
+    default: "女"
+    options:
+      - value: "女"
+        label: "女"
+
+  - name: "party_b_nation"
+    label: "民族"
+    type: "text"
+    required: true
+    default: "汉族"
+
+  - name: "party_b_birth_date"
+    label: "出生年月日"
+    type: "date"
+    required: true
+
+  - name: "party_b_id_number"
+    label: "公民身份号码"
+    type: "text"
+    required: true
+    validation:
+      pattern: "^[0-9]{17}[0-9X]$"
+      message: "请输入正确的身份证号码"
+
+  - name: "party_b_address"
+    label: "住址"
+    type: "text"
+    required: true
+
+  - name: "party_b_phone"
+    label: "联系电话"
+    type: "text"
+    required: true
+
+  # 婚姻登记信息
+  - name: "marriage_registration_date"
+    label: "结婚登记日期"
+    type: "date"
+    required: true
+
+  - name: "marriage_registration_office"
+    label: "登记机关名称"
+    type: "text"
+    required: true
+    placeholder: "XX市XX区民政局"
+
+  - name: "marriage_certificate_number"
+    label: "结婚证字号"
+    type: "text"
+    required: true
+
+  # 子女抚养
+  - name: "has_children"
+    label: "是否有子女"
+    type: "select"
+    required: true
+    options:
+      - value: "yes"
+        label: "是"
+      - value: "no"
+        label: "否"
+
+  - name: "children"
+    label: "子女信息"
+    type: "array"
+    required: true
+    show_when: "has_children == 'yes'"
+    min_items: 1
+    item_schema:
+      - name: "child_name"
+        label: "子女姓名"
+        type: "text"
+        required: true
+      - name: "child_birth_date"
+        label: "出生年月日"
+        type: "date"
+        required: true
+      - name: "child_id_number"
+        label: "公民身份号码"
+        type: "text"
+        required: false
+      - name: "custody_party"
+        label: "抚养方"
+        type: "select"
+        required: true
+        options:
+          - value: "party_a"
+            label: "甲方（男方）"
+          - value: "party_b"
+            label: "乙方（女方）"
+      - name: "monthly_support_fee"
+        label: "月抚养费（元）"
+        type: "number"
+        required: true
+      - name: "support_payment_date"
+        label: "每月支付日期"
+        type: "number"
+        required: true
+        min: 1
+        max: 31
+        default: 10
+      - name: "support_until_age"
+        label: "抚养至年满（周岁）"
+        type: "number"
+        required: true
+        default: 18
+      - name: "bank_account"
+        label: "抚养费收款账户"
+        type: "text"
+        required: true
+      - name: "bank_name"
+        label: "开户行"
+        type: "text"
+        required: true
+      - name: "visitation_frequency"
+        label: "每月探视次数"
+        type: "number"
+        required: true
+        default: 2
+      - name: "visitation_details"
+        label: "探视时间、方式"
+        type: "textarea"
+        required: true
+        placeholder: "如：每月第二、四周周末，从周六上午9时至周日下午18时，由探视方到抚养方住处接送"
+      - name: "household_registration_party"
+        label: "户口迁移至"
+        type: "select"
+        required: true
+        options:
+          - value: "party_a"
+            label: "甲方（男方）"
+          - value: "party_b"
+            label: "乙方（女方）"
+          - value: "no_change"
+            label: "不迁移"
+      - name: "household_migration_days"
+        label: "户口迁移期限（天）"
+        type: "number"
+        required: true
+        show_when: "household_registration_party != 'no_change'"
+        default: 30
+
+  # 财产分割
+  - name: "has_property"
+    label: "是否有共同财产"
+    type: "select"
+    required: true
+    options:
+      - value: "yes"
+        label: "是"
+      - value: "no"
+        label: "否"
+
+  - name: "properties"
+    label: "财产分割"
+    type: "array"
+    required: true
+    show_when: "has_property == 'yes'"
+    min_items: 1
+    item_schema:
+      - name: "property_type"
+        label: "财产类型"
+        type: "select"
+        required: true
+        options:
+          - value: "real_estate"
+            label: "房产"
+          - value: "vehicle"
+            label: "车辆"
+          - value: "bank_deposit"
+            label: "银行存款"
+          - value: "other"
+            label: "其他财产"
+      - name: "property_description"
+        label: "财产描述"
+        type: "textarea"
+        required: true
+        placeholder: "详细描述财产情况，如房产地址、不动产权证号；车辆品牌型号、车牌号等"
+      - name: "property_owner"
+        label: "归属方"
+        type: "select"
+        required: true
+        options:
+          - value: "party_a"
+            label: "甲方（男方）"
+          - value: "party_b"
+            label: "乙方（女方）"
+          - value: "split"
+            label: "双方分割"
+      - name: "compensation_amount"
+        label: "折价补偿款（元）"
+        type: "number"
+        required: false
+        show_when: "property_owner != 'split'"
+      - name: "compensation_days"
+        label: "补偿款支付期限（天）"
+        type: "number"
+        required: false
+        show_when: "compensation_amount > 0"
+        default: 30
+      - name: "transfer_days"
+        label: "过户期限（天）"
+        type: "number"
+        required: false
+        show_when: "property_type == 'real_estate' or property_type == 'vehicle'"
+        default: 30
+      - name: "transfer_fee_party"
+        label: "过户费用承担方"
+        type: "select"
+        required: false
+        show_when: "property_type == 'real_estate' or property_type == 'vehicle'"
+        options:
+          - value: "party_a"
+            label: "甲方"
+          - value: "party_b"
+            label: "乙方"
+          - value: "split"
+            label: "双方各半"
+
+  # 债务处理
+  - name: "has_debt"
+    label: "是否有共同债务"
+    type: "select"
+    required: true
+    options:
+      - value: "yes"
+        label: "是"
+      - value: "no"
+        label: "否"
+
+  - name: "debts"
+    label: "债务处理"
+    type: "array"
+    required: true
+    show_when: "has_debt == 'yes'"
+    min_items: 1
+    item_schema:
+      - name: "debt_description"
+        label: "债务描述"
+        type: "textarea"
+        required: true
+        placeholder: "注明债务金额、债权人、借款用途"
+      - name: "debt_responsibility"
+        label: "债务承担方式"
+        type: "select"
+        required: true
+        options:
+          - value: "joint"
+            label: "双方共同承担"
+          - value: "party_a"
+            label: "甲方独自承担"
+          - value: "party_b"
+            label: "乙方独自承担"
+
+  # 其他约定
+  - name: "other_agreements"
+    label: "其他约定"
+    type: "textarea"
+    required: false
+    placeholder: "如有其他约定事项，请在此填写"
+    rows: 5
+
+  # 签署信息
+  - name: "signing_date"
+    label: "签订日期"
+    type: "date"
+    required: true
+    default: "today"
+
+  - name: "signing_location"
+    label: "签订地点"
+    type: "text"
+    required: true
+
+# 法律效力检查规则
+legal_validity_rules:
+  - rule: "双方信息完整性"
+    check: "party_a_name and party_a_id_number and party_b_name and party_b_id_number"
+    message: "双方基本信息必须完整填写"
+    severity: "error"
+
+  - rule: "婚姻登记信息"
+    check: "marriage_registration_date and marriage_registration_office and marriage_certificate_number"
+    message: "婚姻登记信息必须完整填写"
+    severity: "error"
+
+  - rule: "子女抚养约定"
+    check: "has_children == 'no' or (has_children == 'yes' and len(children) >= 1)"
+    message: "有子女的必须明确抚养约定"
+    severity: "error"
+
+  - rule: "财产分割明确性"
+    check: "has_property == 'no' or (has_property == 'yes' and len(properties) >= 1)"
+    message: "有共同财产的必须明确分割方案"
+    severity: "warning"
+
+  - rule: "债务处理明确性"
+    check: "has_debt == 'no' or (has_debt == 'yes' and len(debts) >= 1)"
+    message: "有共同债务的必须明确处理方案"
+    severity: "warning"
+
+# 智能提示
+smart_tips:
+  - condition: "has_children == 'yes'"
+    tip: "建议明确约定：抚养费金额、支付方式、探视权、教育费医疗费分担、户口迁移等事项"
+
+  - condition: "has_property == 'yes'"
+    tip: "建议明确约定：财产归属、折价补偿、过户期限、费用承担等事项"
+
+  - condition: "has_debt == 'yes'"
+    tip: "建议明确约定：债务金额、债权人、承担方式，避免日后纠纷"
+
+  - condition: "always"
+    tip: "离婚协议书需提交3份原件（甲乙双方各执1份，婚姻登记机关存档1份），打印后双方签字按手印，不得涂改"
+
+# 打印递交说明
+print_instructions:
+  - "本协议需打印在A4纸上，严格遵循国家政务公文格式"
+  - "需提交3份原件（甲乙双方各执1份，婚姻登记机关存档1份）"
+  - "打印后双方签字按手印，不得涂改"
+  - "所有空白处需如实填写，无相关内容的填写'无'，不得留空"
+  - "涉及金额、日期的，需填写完整，不得涂改"
+  - "递交时需携带双方身份证、户口本、结婚证原件及复印件"
+  - "建议提前预约婚姻登记窗口，避免排队等候"

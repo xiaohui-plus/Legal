@@ -1,0 +1,600 @@
+# 离婚协议配置文件
+document_name: "离婚协议"
+document_type: "divorce_agreement"
+description: "夫妻双方自愿离婚协议书，用于协议离婚登记"
+category: "协议类"
+version: "1.0"
+sensitivity: "high"  # 高敏感度文书
+
+# 字段定义
+fields:
+  # 男方信息
+  husband_name:
+    label: "男方姓名"
+    type: "string"
+    required: true
+    description: "男方的完整姓名"
+    example: "张三"
+    validation:
+      min_length: 2
+      max_length: 20
+    legal_importance: "high"
+    prompt: "请提供男方的完整姓名"
+    
+  husband_id:
+    label: "男方身份证号"
+    type: "string"
+    required: true
+    description: "男方的身份证号码"
+    example: "110101198001011234"
+    validation:
+      pattern: "^[0-9X]{15,18}$"
+    legal_importance: "high"
+    prompt: "请提供男方的身份证号码"
+    
+  husband_birthdate:
+    label: "男方出生日期"
+    type: "date"
+    required: true
+    description: "男方的出生日期"
+    example: "1980年1月1日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "medium"
+    prompt: "请提供男方的出生日期（格式：1980年1月1日）"
+    
+  husband_nationality:
+    label: "男方民族"
+    type: "string"
+    required: true
+    description: "男方的民族"
+    example: "汉族"
+    default: "汉族"
+    legal_importance: "low"
+    prompt: "请提供男方的民族"
+    
+  husband_address:
+    label: "男方住址"
+    type: "string"
+    required: true
+    description: "男方的现住址"
+    example: "北京市朝阳区XX路XX号XX室"
+    legal_importance: "medium"
+    prompt: "请提供男方的现住址"
+    
+  husband_phone:
+    label: "男方联系电话"
+    type: "string"
+    required: true
+    description: "男方的手机号码"
+    example: "13800138000"
+    validation:
+      pattern: "^1[3-9]\\d{9}$"
+    legal_importance: "medium"
+    prompt: "请提供男方的联系电话"
+  
+  # 女方信息
+  wife_name:
+    label: "女方姓名"
+    type: "string"
+    required: true
+    description: "女方的完整姓名"
+    example: "李四"
+    validation:
+      min_length: 2
+      max_length: 20
+    legal_importance: "high"
+    prompt: "请提供女方的完整姓名"
+    
+  wife_id:
+    label: "女方身份证号"
+    type: "string"
+    required: true
+    description: "女方的身份证号码"
+    example: "110101198002021234"
+    validation:
+      pattern: "^[0-9X]{15,18}$"
+    legal_importance: "high"
+    prompt: "请提供女方的身份证号码"
+    
+  wife_birthdate:
+    label: "女方出生日期"
+    type: "date"
+    required: true
+    description: "女方的出生日期"
+    example: "1980年2月2日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "medium"
+    prompt: "请提供女方的出生日期（格式：1980年2月2日）"
+    
+  wife_nationality:
+    label: "女方民族"
+    type: "string"
+    required: true
+    description: "女方的民族"
+    example: "汉族"
+    default: "汉族"
+    legal_importance: "low"
+    prompt: "请提供女方的民族"
+    
+  wife_address:
+    label: "女方住址"
+    type: "string"
+    required: true
+    description: "女方的现住址"
+    example: "北京市海淀区XX路XX号XX室"
+    legal_importance: "medium"
+    prompt: "请提供女方的现住址"
+    
+  wife_phone:
+    label: "女方联系电话"
+    type: "string"
+    required: true
+    description: "女方的手机号码"
+    example: "13900139000"
+    validation:
+      pattern: "^1[3-9]\\d{9}$"
+    legal_importance: "medium"
+    prompt: "请提供女方的联系电话"
+  
+  # 婚姻信息
+  marriage_date:
+    label: "结婚日期"
+    type: "date"
+    required: true
+    description: "双方登记结婚的日期"
+    example: "2010年5月20日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供双方登记结婚的日期（格式：2010年5月20日）"
+    
+  marriage_registration_office:
+    label: "结婚登记机关"
+    type: "string"
+    required: true
+    description: "办理结婚登记的民政部门"
+    example: "北京市朝阳区民政局"
+    legal_importance: "medium"
+    prompt: "请提供办理结婚登记的民政部门"
+    
+  marriage_certificate_number:
+    label: "结婚证字号"
+    type: "string"
+    required: false
+    description: "结婚证的证件号码"
+    example: "京朝民结字第2010XXXX号"
+    legal_importance: "low"
+    prompt: "请提供结婚证字号（如不清楚可不填）"
+  
+  # 子女信息
+  has_children:
+    label: "是否有子女"
+    type: "select"
+    required: true
+    description: "双方是否有子女"
+    options:
+      - "有"
+      - "无"
+    default: "无"
+    legal_importance: "high"
+    prompt: "请选择双方是否有子女"
+    
+  children_info:
+    label: "子女信息"
+    type: "text"
+    required: false
+    description: "子女的姓名、性别、出生日期等信息"
+    example: "儿子张小明，2012年3月15日出生；女儿张小红，2015年8月20日出生"
+    legal_importance: "high"
+    prompt: "请详细列出子女信息（姓名、性别、出生日期）"
+    depends_on:
+      - has_children: "有"
+    
+  child_custody:
+    label: "子女抚养权归属"
+    type: "text"
+    required: false
+    description: "子女由哪一方抚养"
+    example: "儿子张小明由女方抚养，女儿张小红由男方抚养"
+    legal_importance: "high"
+    prompt: "请明确子女由哪一方抚养"
+    depends_on:
+      - has_children: "有"
+    
+  child_support_amount:
+    label: "抚养费金额"
+    type: "text"
+    required: false
+    description: "不直接抚养子女一方应支付的抚养费金额及支付方式"
+    example: "男方每月支付抚养费3000元，于每月5日前支付至女方账户"
+    legal_importance: "high"
+    prompt: "请明确抚养费金额及支付方式"
+    depends_on:
+      - has_children: "有"
+    
+  child_visitation:
+    label: "探视权约定"
+    type: "text"
+    required: false
+    description: "不直接抚养子女一方的探视权约定"
+    example: "男方每月可探视子女两次，每次不超过一天，具体时间由双方协商"
+    legal_importance: "medium"
+    prompt: "请约定探视权的行使方式"
+    depends_on:
+      - has_children: "有"
+  
+  # 财产分割
+  has_common_property:
+    label: "是否有共同财产"
+    type: "select"
+    required: true
+    description: "双方是否有需要分割的共同财产"
+    options:
+      - "有"
+      - "无"
+    default: "有"
+    legal_importance: "high"
+    prompt: "请选择双方是否有需要分割的共同财产"
+    
+  real_estate_division:
+    label: "不动产分割"
+    type: "text"
+    required: false
+    description: "房产等不动产的分割方案"
+    example: "位于北京市朝阳区XX路XX号的房产归女方所有，女方支付男方补偿款100万元"
+    legal_importance: "high"
+    prompt: "请详细说明房产等不动产的分割方案"
+    depends_on:
+      - has_common_property: "有"
+    
+  vehicle_division:
+    label: "车辆分割"
+    type: "text"
+    required: false
+    description: "车辆的分割方案"
+    example: "京A12345号小汽车归男方所有"
+    legal_importance: "medium"
+    prompt: "请说明车辆的分割方案（如无可不填）"
+    depends_on:
+      - has_common_property: "有"
+    
+  deposit_division:
+    label: "存款分割"
+    type: "text"
+    required: false
+    description: "银行存款、理财产品等的分割方案"
+    example: "双方名下的银行存款各自所有；共同理财产品价值50万元，双方各分25万元"
+    legal_importance: "high"
+    prompt: "请说明存款、理财产品等的分割方案"
+    depends_on:
+      - has_common_property: "有"
+    
+  other_property_division:
+    label: "其他财产分割"
+    type: "text"
+    required: false
+    description: "其他共同财产的分割方案"
+    example: "家具家电归女方所有；男方名下的公司股权归男方所有"
+    legal_importance: "medium"
+    prompt: "请说明其他财产的分割方案（如无可不填）"
+    depends_on:
+      - has_common_property: "有"
+    
+  no_property_statement:
+    label: "无共同财产声明"
+    type: "text"
+    required: false
+    description: "声明双方无共同财产或财产已分割完毕"
+    example: "双方确认无其他共同财产需要分割"
+    default: "双方确认无其他共同财产需要分割"
+    legal_importance: "medium"
+    prompt: "请确认是否无其他共同财产需要分割"
+    depends_on:
+      - has_common_property: "无"
+  
+  # 债务处理
+  has_common_debt:
+    label: "是否有共同债务"
+    type: "select"
+    required: true
+    description: "双方是否有需要处理的共同债务"
+    options:
+      - "有"
+      - "无"
+    default: "无"
+    legal_importance: "high"
+    prompt: "请选择双方是否有需要处理的共同债务"
+    
+  debt_division:
+    label: "债务处理方案"
+    type: "text"
+    required: false
+    description: "共同债务的承担方案"
+    example: "双方共同向XX银行的房贷余额80万元，由女方承担并偿还"
+    legal_importance: "high"
+    prompt: "请详细说明共同债务的承担方案"
+    depends_on:
+      - has_common_debt: "有"
+    
+  no_debt_statement:
+    label: "无共同债务声明"
+    type: "text"
+    required: false
+    description: "声明双方无共同债务"
+    example: "双方确认无共同债务，各自名下的债务由各自承担"
+    default: "双方确认无共同债务，各自名下的债务由各自承担"
+    legal_importance: "medium"
+    prompt: "请确认是否无共同债务"
+    depends_on:
+      - has_common_debt: "无"
+  
+  # 其他约定
+  other_agreements:
+    label: "其他约定"
+    type: "text"
+    required: false
+    description: "双方的其他约定事项"
+    example: "双方承诺不干涉对方今后的生活"
+    legal_importance: "low"
+    prompt: "请填写双方的其他约定事项（如无可不填）"
+  
+  # 签署信息
+  agreement_date:
+    label: "协议签订日期"
+    type: "date"
+    required: true
+    description: "协议签订的日期"
+    example: "2026年2月1日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供协议签订日期（格式：2026年2月1日）"
+    
+  signing_location:
+    label: "签订地点"
+    type: "string"
+    required: false
+    description: "协议签订的地点"
+    example: "北京市朝阳区民政局"
+    legal_importance: "low"
+    prompt: "请提供协议签订地点（如无可不填）"
+    
+  witness_required:
+    label: "是否需要见证人"
+    type: "select"
+    required: false
+    description: "是否有见证人在场"
+    options:
+      - "是"
+      - "否"
+    default: "否"
+    legal_importance: "medium"
+    prompt: "请选择是否需要见证人"
+    
+  witness_info:
+    label: "见证人信息"
+    type: "text"
+    required: false
+    description: "见证人的姓名、身份证号等信息"
+    example: "见证人：王五，身份证号：110101197001011234"
+    legal_importance: "medium"
+    prompt: "请提供见证人信息（姓名、身份证号）"
+    depends_on:
+      - witness_required: "是"
+
+# 法律效力要素
+legal_requirements:
+  essential_elements:
+    - field: "husband_name"
+      description: "男方身份必须明确"
+    - field: "husband_id"
+      description: "男方身份证号必须准确"
+    - field: "wife_name"
+      description: "女方身份必须明确"
+    - field: "wife_id"
+      description: "女方身份证号必须准确"
+    - field: "marriage_date"
+      description: "结婚日期必须明确"
+    - field: "child_custody"
+      description: "有子女时必须明确抚养权归属"
+      conditional: true
+    - field: "has_common_property"
+      description: "必须明确财产分割方案"
+    - field: "has_common_debt"
+      description: "必须明确债务处理方案"
+  
+  signatures:
+    - party: "男方"
+      field: "husband_name"
+      required: true
+      description: "男方必须亲笔签名并按手印"
+    - party: "女方"
+      field: "wife_name"
+      required: true
+      description: "女方必须亲笔签名并按手印"
+  
+  date_requirement:
+    field: "agreement_date"
+    required: true
+    description: "协议必须注明签订日期"
+  
+  legal_tips:
+    - "⚠️ 离婚协议必须双方自愿签订，不得有欺诈、胁迫情形"
+    - "⚠️ 协议签订后需到民政局办理离婚登记才生效"
+    - "⚠️ 涉及子女抚养的，应以子女利益最大化为原则"
+    - "⚠️ 财产分割应明确具体，避免日后纠纷"
+    - "⚠️ 建议在民政局工作人员见证下签署"
+    - "⚠️ 协议一式三份，双方各执一份，民政局存档一份"
+    - "⚠️ 重大财产分割建议咨询专业律师"
+    - "⚠️ 协议内容不得违反法律强制性规定"
+  
+  legal_warnings:
+    - "本协议仅为参考模板，具体内容应根据实际情况调整"
+    - "离婚涉及重大权益，建议咨询专业律师"
+    - "协议签订前应充分考虑，避免草率决定"
+    - "涉及未成年子女的，应优先保护子女权益"
+
+# 交互式问答流程
+interactive_flow:
+  introduction: |
+    离婚协议是一份重要的法律文书，涉及双方的重大权益。
+    请您认真、如实地填写以下信息。
+    如有疑问，建议咨询专业律师。
+    
+  steps:
+    - step: 1
+      title: "男方基本信息"
+      fields:
+        - husband_name
+        - husband_id
+        - husband_birthdate
+        - husband_nationality
+        - husband_address
+        - husband_phone
+      description: "请提供男方的基本信息"
+      importance: "high"
+      
+    - step: 2
+      title: "女方基本信息"
+      fields:
+        - wife_name
+        - wife_id
+        - wife_birthdate
+        - wife_nationality
+        - wife_address
+        - wife_phone
+      description: "请提供女方的基本信息"
+      importance: "high"
+      
+    - step: 3
+      title: "婚姻信息"
+      fields:
+        - marriage_date
+        - marriage_registration_office
+        - marriage_certificate_number
+      description: "请提供双方的婚姻登记信息"
+      importance: "high"
+      
+    - step: 4
+      title: "子女抚养"
+      fields:
+        - has_children
+        - children_info
+        - child_custody
+        - child_support_amount
+        - child_visitation
+      description: "请提供子女抚养相关信息（如有子女）"
+      importance: "high"
+      warning: "涉及未成年子女的，应以子女利益最大化为原则"
+      
+    - step: 5
+      title: "财产分割"
+      fields:
+        - has_common_property
+        - real_estate_division
+        - vehicle_division
+        - deposit_division
+        - other_property_division
+        - no_property_statement
+      description: "请详细说明共同财产的分割方案"
+      importance: "high"
+      warning: "财产分割应明确具体，建议列出详细清单"
+      
+    - step: 6
+      title: "债务处理"
+      fields:
+        - has_common_debt
+        - debt_division
+        - no_debt_statement
+      description: "请说明共同债务的处理方案"
+      importance: "high"
+      warning: "债务承担应明确，避免日后纠纷"
+      
+    - step: 7
+      title: "其他约定"
+      fields:
+        - other_agreements
+      description: "请填写双方的其他约定事项"
+      importance: "low"
+      
+    - step: 8
+      title: "签署信息"
+      fields:
+        - agreement_date
+        - signing_location
+        - witness_required
+        - witness_info
+      description: "请提供协议签署相关信息"
+      importance: "high"
+      warning: "建议在民政局工作人员见证下签署"
+
+# 模板文件
+template:
+  file: "templates/divorce_agreement.docx"
+  engine: "python-docx"
+  
+# 验证规则
+validation_rules:
+  - rule: "marriage_date_before_agreement"
+    description: "结婚日期必须早于协议签订日期"
+    fields:
+      - marriage_date
+      - agreement_date
+    
+  - rule: "children_info_required_when_has_children"
+    description: "有子女时必须填写子女信息和抚养权归属"
+    fields:
+      - has_children
+      - children_info
+      - child_custody
+    
+  - rule: "property_division_required_when_has_property"
+    description: "有共同财产时必须明确分割方案"
+    fields:
+      - has_common_property
+      - real_estate_division
+      - deposit_division
+    warning: true
+    
+  - rule: "debt_division_required_when_has_debt"
+    description: "有共同债务时必须明确处理方案"
+    fields:
+      - has_common_debt
+      - debt_division
+    
+  - rule: "witness_info_required_when_witness_needed"
+    description: "需要见证人时必须提供见证人信息"
+    fields:
+      - witness_required
+      - witness_info
+
+# 敏感信息处理
+sensitive_data_handling:
+  encryption_required: true
+  fields_to_encrypt:
+    - husband_id
+    - wife_id
+    - husband_phone
+    - wife_phone
+  
+  privacy_notice: |
+    本协议涉及您的个人隐私信息，我们将严格保密。
+    请妥善保管协议文本，避免泄露个人信息。
+  
+  data_retention: "协议生成后，系统不会保存您的个人信息"
+
+# 法律依据
+legal_basis:
+  - law: "《中华人民共和国民法典》"
+    articles:
+      - "第一千零七十六条：夫妻双方自愿离婚的，应当签订书面离婚协议"
+      - "第一千零七十七条：离婚协议应当载明双方自愿离婚的意思表示和对子女抚养、财产以及债务处理等事项协商一致的意见"
+      - "第一千零八十四条：父母与子女间的关系，不因父母离婚而消除"
+      - "第一千零八十七条：离婚时，夫妻的共同财产由双方协议处理"
+  
+  - law: "《婚姻登记条例》"
+    articles:
+      - "第十一条：办理离婚登记的内地居民应当出具本人的户口簿、身份证和离婚协议书"
+

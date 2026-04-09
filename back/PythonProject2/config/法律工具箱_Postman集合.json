@@ -1,0 +1,333 @@
+{
+    "info": {
+        "name": "法律工具箱API",
+        "description": "法律工具箱计算器接口集合",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8001/api/v1/personal",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "YOUR_TOKEN_HERE",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "1. 诉讼费计算器",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"claimAmount\": 100000,\n  \"caseType\": \"财产案件\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/litigation-fee",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "litigation-fee"
+                    ]
+                },
+                "description": "根据诉讼标的额和案件类型计算诉讼费用"
+            },
+            "response": []
+        },
+        {
+            "name": "2. 工伤赔偿计算器",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"disabilityLevel\": 7,\n  \"monthlyWage\": 8000,\n  \"province\": \"广东\",\n  \"age\": 45\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/injury-compensation",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "injury-compensation"
+                    ]
+                },
+                "description": "根据伤残等级、月工资、省份和年龄计算工伤赔偿"
+            },
+            "response": []
+        },
+        {
+            "name": "3. 个人所得税计算器",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"monthlyIncome\": 15000,\n  \"socialInsurance\": 2000,\n  \"specialDeductions\": 1000,\n  \"otherDeductions\": 0\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/tax",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "tax"
+                    ]
+                },
+                "description": "计算个人所得税（工资薪金）"
+            },
+            "response": []
+        },
+        {
+            "name": "4. 经济补偿金计算器",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"type\": \"经济补偿金\",\n  \"monthlyWage\": 10000,\n  \"workYears\": 5.5,\n  \"reason\": \"公司违法解除劳动合同\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/compensation",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "compensation"
+                    ]
+                },
+                "description": "计算经济补偿金或赔偿金"
+            },
+            "response": []
+        },
+        {
+            "name": "5. 获取计算历史",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/tools/history?page=1&pageSize=20",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "history"
+                    ],
+                    "query": [
+                        {
+                            "key": "page",
+                            "value": "1"
+                        },
+                        {
+                            "key": "pageSize",
+                            "value": "20"
+                        },
+                        {
+                            "key": "toolType",
+                            "value": "tax",
+                            "disabled": true
+                        }
+                    ]
+                },
+                "description": "获取用户的计算历史记录"
+            },
+            "response": []
+        },
+        {
+            "name": "示例：诉讼费-小额案件",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"claimAmount\": 5000,\n  \"caseType\": \"财产案件\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/litigation-fee",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "litigation-fee"
+                    ]
+                },
+                "description": "小额案件（5000元）诉讼费计算"
+            },
+            "response": []
+        },
+        {
+            "name": "示例：工伤-一级伤残",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"disabilityLevel\": 1,\n  \"monthlyWage\": 10000,\n  \"province\": \"北京\",\n  \"age\": 35\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/injury-compensation",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "injury-compensation"
+                    ]
+                },
+                "description": "一级伤残工伤赔偿计算"
+            },
+            "response": []
+        },
+        {
+            "name": "示例：个税-高收入",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"monthlyIncome\": 50000,\n  \"socialInsurance\": 5000,\n  \"specialDeductions\": 3000,\n  \"otherDeductions\": 0\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/tax",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "tax"
+                    ]
+                },
+                "description": "高收入个税计算（月入5万）"
+            },
+            "response": []
+        },
+        {
+            "name": "示例：赔偿金-违法解除",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"type\": \"赔偿金\",\n  \"monthlyWage\": 12000,\n  \"workYears\": 8,\n  \"reason\": \"公司违法解除劳动合同\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/tools/compensation",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "tools",
+                        "compensation"
+                    ]
+                },
+                "description": "违法解除劳动合同赔偿金计算（2倍）"
+            },
+            "response": []
+        }
+    ]
+}

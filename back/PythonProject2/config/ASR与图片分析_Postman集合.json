@@ -1,0 +1,267 @@
+{
+    "info": {
+        "name": "ASR与图片分析API",
+        "description": "法律AI系统 - ASR语音转文字和图片分析接口集合",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "健康检查",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8001/health",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8001",
+                    "path": [
+                        "health"
+                    ]
+                },
+                "description": "检查服务是否正常运行"
+            }
+        },
+        {
+            "name": "ASR - 语音转文字",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "file",
+                            "type": "file",
+                            "src": "",
+                            "description": "音频文件（WAV格式）"
+                        },
+                        {
+                            "key": "language",
+                            "value": "zh-CN",
+                            "type": "text",
+                            "description": "语言代码"
+                        },
+                        {
+                            "key": "enable_speaker_separation",
+                            "value": "false",
+                            "type": "text",
+                            "description": "是否启用说话人分离"
+                        },
+                        {
+                            "key": "enable_privacy_mask",
+                            "value": "false",
+                            "type": "text",
+                            "description": "是否启用隐私脱敏"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://localhost:8001/api/ai/asr",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8001",
+                    "path": [
+                        "api",
+                        "ai",
+                        "asr"
+                    ]
+                },
+                "description": "将音频文件转换为文字"
+            }
+        },
+        {
+            "name": "图片分析 - 通用分析",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "file",
+                            "type": "file",
+                            "src": "",
+                            "description": "图片文件"
+                        },
+                        {
+                            "key": "analysis_type",
+                            "value": "general",
+                            "type": "text",
+                            "description": "分析类型: general/evidence/ocr"
+                        },
+                        {
+                            "key": "detail_level",
+                            "value": "detailed",
+                            "type": "text",
+                            "description": "详细程度: basic/detailed/comprehensive"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://localhost:8001/api/ai/analyze-image",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8001",
+                    "path": [
+                        "api",
+                        "ai",
+                        "analyze-image"
+                    ]
+                },
+                "description": "对图片进行通用分析"
+            }
+        },
+        {
+            "name": "图片分析 - 证据分析",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "file",
+                            "type": "file",
+                            "src": "",
+                            "description": "证据图片文件"
+                        },
+                        {
+                            "key": "case_type",
+                            "value": "民事纠纷",
+                            "type": "text",
+                            "description": "案件类型"
+                        },
+                        {
+                            "key": "detail_level",
+                            "value": "comprehensive",
+                            "type": "text",
+                            "description": "详细程度"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://localhost:8001/api/ai/analyze-evidence-image",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8001",
+                    "path": [
+                        "api",
+                        "ai",
+                        "analyze-evidence-image"
+                    ]
+                },
+                "description": "专门针对证据图片进行法律视角的分析"
+            }
+        },
+        {
+            "name": "图片分析 - OCR文字提取",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "file",
+                            "type": "file",
+                            "src": "",
+                            "description": "图片文件"
+                        },
+                        {
+                            "key": "language",
+                            "value": "zh",
+                            "type": "text",
+                            "description": "语言: zh/en/auto"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://localhost:8001/api/ai/extract-text-from-image",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8001",
+                    "path": [
+                        "api",
+                        "ai",
+                        "extract-text-from-image"
+                    ]
+                },
+                "description": "从图片中提取文字内容"
+            }
+        },
+        {
+            "name": "图片分析 - 批量分析",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "files",
+                            "type": "file",
+                            "src": "",
+                            "description": "图片文件1"
+                        },
+                        {
+                            "key": "files",
+                            "type": "file",
+                            "src": "",
+                            "description": "图片文件2"
+                        },
+                        {
+                            "key": "files",
+                            "type": "file",
+                            "src": "",
+                            "description": "图片文件3"
+                        },
+                        {
+                            "key": "analysis_type",
+                            "value": "evidence",
+                            "type": "text",
+                            "description": "分析类型"
+                        },
+                        {
+                            "key": "detail_level",
+                            "value": "detailed",
+                            "type": "text",
+                            "description": "详细程度"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://localhost:8001/api/ai/batch-analyze-images",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "8001",
+                    "path": [
+                        "api",
+                        "ai",
+                        "batch-analyze-images"
+                    ]
+                },
+                "description": "一次性分析多张图片"
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8001",
+            "type": "string"
+        }
+    ]
+}

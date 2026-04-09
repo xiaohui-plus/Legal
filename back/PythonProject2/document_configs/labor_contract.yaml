@@ -1,0 +1,483 @@
+# 劳动合同配置文件
+document_name: "劳动合同"
+document_type: "labor_contract"
+description: "标准劳动合同，用于用人单位与劳动者建立劳动关系"
+category: "合同类"
+version: "1.0"
+
+# 字段定义
+fields:
+  # 用人单位信息
+  employer_name:
+    label: "用人单位名称"
+    type: "string"
+    required: true
+    description: "用人单位的完整名称"
+    example: "北京XX科技有限公司"
+    validation:
+      min_length: 2
+      max_length: 100
+    legal_importance: "high"
+    prompt: "请提供用人单位的完整名称"
+    
+  employer_legal_representative:
+    label: "法定代表人"
+    type: "string"
+    required: true
+    description: "用人单位的法定代表人姓名"
+    example: "张三"
+    legal_importance: "high"
+    prompt: "请提供用人单位的法定代表人姓名"
+    
+  employer_address:
+    label: "用人单位地址"
+    type: "string"
+    required: true
+    description: "用人单位的注册地址"
+    example: "北京市朝阳区XX路XX号"
+    legal_importance: "medium"
+    prompt: "请提供用人单位的注册地址"
+    
+  employer_contact:
+    label: "用人单位联系方式"
+    type: "string"
+    required: true
+    description: "用人单位的联系电话"
+    example: "010-12345678"
+    legal_importance: "medium"
+    prompt: "请提供用人单位的联系电话"
+  
+  # 劳动者信息
+  employee_name:
+    label: "劳动者姓名"
+    type: "string"
+    required: true
+    description: "劳动者的完整姓名"
+    example: "李四"
+    validation:
+      min_length: 2
+      max_length: 20
+    legal_importance: "high"
+    prompt: "请提供劳动者的完整姓名"
+    
+  employee_id:
+    label: "劳动者身份证号"
+    type: "string"
+    required: true
+    description: "劳动者的身份证号码"
+    example: "110101199001011234"
+    validation:
+      pattern: "^[0-9X]{15,18}$"
+    legal_importance: "high"
+    prompt: "请提供劳动者的身份证号码"
+    
+  employee_address:
+    label: "劳动者住址"
+    type: "string"
+    required: true
+    description: "劳动者的现住址"
+    example: "北京市海淀区XX路XX号XX室"
+    legal_importance: "medium"
+    prompt: "请提供劳动者的现住址"
+    
+  employee_phone:
+    label: "劳动者联系电话"
+    type: "string"
+    required: true
+    description: "劳动者的手机号码"
+    example: "13800138000"
+    validation:
+      pattern: "^1[3-9]\\d{9}$"
+    legal_importance: "medium"
+    prompt: "请提供劳动者的联系电话"
+  
+  # 合同期限
+  contract_type:
+    label: "合同类型"
+    type: "select"
+    required: true
+    description: "劳动合同的类型"
+    options:
+      - "固定期限"
+      - "无固定期限"
+      - "以完成一定工作任务为期限"
+    default: "固定期限"
+    legal_importance: "high"
+    prompt: "请选择劳动合同类型"
+    
+  contract_start_date:
+    label: "合同开始日期"
+    type: "date"
+    required: true
+    description: "劳动合同开始的日期"
+    example: "2026年3月1日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供合同开始日期（格式：2026年3月1日）"
+    
+  contract_end_date:
+    label: "合同结束日期"
+    type: "date"
+    required: false
+    description: "劳动合同结束的日期（固定期限合同必填）"
+    example: "2029年2月28日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供合同结束日期（格式：2029年2月28日）"
+    depends_on:
+      - contract_type: "固定期限"
+  
+  # 工作内容
+  job_position:
+    label: "工作岗位"
+    type: "string"
+    required: true
+    description: "劳动者的工作岗位"
+    example: "软件工程师"
+    legal_importance: "high"
+    prompt: "请提供劳动者的工作岗位"
+    
+  job_location:
+    label: "工作地点"
+    type: "string"
+    required: true
+    description: "劳动者的工作地点"
+    example: "北京市朝阳区XX路XX号"
+    legal_importance: "high"
+    prompt: "请提供工作地点"
+    
+  job_description:
+    label: "工作内容"
+    type: "text"
+    required: true
+    description: "劳动者的具体工作内容和职责"
+    example: "负责公司软件产品的开发、测试和维护工作"
+    legal_importance: "medium"
+    prompt: "请描述劳动者的具体工作内容和职责"
+  
+  # 工作时间
+  working_hours_type:
+    label: "工作时间制度"
+    type: "select"
+    required: true
+    description: "工作时间的类型"
+    options:
+      - "标准工时制"
+      - "综合计算工时制"
+      - "不定时工作制"
+    default: "标准工时制"
+    legal_importance: "high"
+    prompt: "请选择工作时间制度"
+    
+  working_hours_detail:
+    label: "工作时间详情"
+    type: "text"
+    required: true
+    description: "具体的工作时间安排"
+    example: "每周工作5天，每天工作8小时，周一至周五9:00-18:00（含1小时午休）"
+    default: "每周工作5天，每天工作8小时，周一至周五9:00-18:00（含1小时午休）"
+    legal_importance: "high"
+    prompt: "请详细说明工作时间安排"
+  
+  # 劳动报酬
+  salary_amount:
+    label: "工资金额"
+    type: "number"
+    required: true
+    description: "劳动者的月工资金额（税前），单位：元"
+    example: "15000"
+    validation:
+      min: 1000
+      max: 10000000
+    unit: "元/月"
+    legal_importance: "high"
+    prompt: "请提供劳动者的月工资金额（税前，元）"
+    
+  salary_structure:
+    label: "工资构成"
+    type: "text"
+    required: true
+    description: "工资的具体构成"
+    example: "基本工资10000元，绩效工资3000元，岗位津贴2000元"
+    legal_importance: "high"
+    prompt: "请说明工资的具体构成"
+    
+  salary_payment_date:
+    label: "工资发放日期"
+    type: "string"
+    required: true
+    description: "每月工资的发放日期"
+    example: "每月15日"
+    default: "每月15日"
+    legal_importance: "high"
+    prompt: "请指定工资发放日期（如：每月15日）"
+    
+  bonus_welfare:
+    label: "奖金福利"
+    type: "text"
+    required: false
+    description: "年终奖、绩效奖金等其他福利"
+    example: "年终奖根据公司业绩和个人表现发放；享受带薪年假、节日福利等"
+    legal_importance: "medium"
+    prompt: "请说明奖金福利情况（如无可不填）"
+  
+  # 社会保险
+  social_insurance:
+    label: "社会保险"
+    type: "text"
+    required: true
+    description: "社会保险的缴纳约定"
+    example: "用人单位和劳动者依法参加社会保险，缴纳养老保险、医疗保险、失业保险、工伤保险和生育保险"
+    default: "用人单位和劳动者依法参加社会保险，缴纳养老保险、医疗保险、失业保险、工伤保险和生育保险"
+    legal_importance: "high"
+    prompt: "请确认社会保险缴纳约定"
+    
+  housing_fund:
+    label: "住房公积金"
+    type: "text"
+    required: true
+    description: "住房公积金的缴纳约定"
+    example: "用人单位和劳动者依法缴纳住房公积金"
+    default: "用人单位和劳动者依法缴纳住房公积金"
+    legal_importance: "high"
+    prompt: "请确认住房公积金缴纳约定"
+  
+  # 试用期
+  probation_period:
+    label: "试用期期限"
+    type: "select"
+    required: true
+    description: "试用期的期限"
+    options:
+      - "无试用期"
+      - "1个月"
+      - "2个月"
+      - "3个月"
+      - "6个月"
+    default: "3个月"
+    legal_importance: "high"
+    prompt: "请选择试用期期限"
+    
+  probation_salary:
+    label: "试用期工资"
+    type: "number"
+    required: false
+    description: "试用期的月工资金额，单位：元"
+    example: "12000"
+    validation:
+      min: 1000
+      max: 10000000
+    unit: "元/月"
+    legal_importance: "high"
+    prompt: "请提供试用期工资（不得低于正式工资的80%）"
+    depends_on:
+      - probation_period: ["1个月", "2个月", "3个月", "6个月"]
+  
+  # 劳动保护
+  labor_protection:
+    label: "劳动保护和条件"
+    type: "text"
+    required: true
+    description: "劳动保护、劳动条件和职业危害防护"
+    example: "用人单位为劳动者提供符合国家规定的劳动安全卫生条件和必要的劳动防护用品"
+    default: "用人单位为劳动者提供符合国家规定的劳动安全卫生条件和必要的劳动防护用品"
+    legal_importance: "medium"
+    prompt: "请说明劳动保护和劳动条件"
+  
+  # 其他约定
+  confidentiality_clause:
+    label: "保密条款"
+    type: "text"
+    required: false
+    description: "保密义务的约定"
+    example: "劳动者应对用人单位的商业秘密和技术秘密承担保密义务"
+    legal_importance: "medium"
+    prompt: "请填写保密条款（如有）"
+    
+  non_compete_clause:
+    label: "竞业限制条款"
+    type: "text"
+    required: false
+    description: "竞业限制的约定"
+    example: "劳动者在解除或终止劳动合同后2年内，不得到与本单位生产或经营同类产品、从事同类业务的有竞争关系的其他用人单位工作"
+    legal_importance: "medium"
+    prompt: "请填写竞业限制条款（如有）"
+    
+  training_agreement:
+    label: "培训协议"
+    type: "text"
+    required: false
+    description: "专项培训的约定"
+    example: "用人单位为劳动者提供专项培训费用，劳动者应在本单位服务满3年"
+    legal_importance: "medium"
+    prompt: "请填写培训协议（如有）"
+    
+  other_agreements:
+    label: "其他约定"
+    type: "text"
+    required: false
+    description: "双方的其他约定事项"
+    legal_importance: "low"
+    prompt: "请填写其他约定事项（如无可不填）"
+  
+  # 签署信息
+  contract_date:
+    label: "合同签订日期"
+    type: "date"
+    required: true
+    description: "合同签订的日期"
+    example: "2026年2月1日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供合同签订日期（格式：2026年2月1日）"
+
+# 法律效力要素
+legal_requirements:
+  essential_elements:
+    - field: "employer_name"
+      description: "用人单位名称必须明确"
+    - field: "employee_name"
+      description: "劳动者姓名必须明确"
+    - field: "employee_id"
+      description: "劳动者身份证号必须准确"
+    - field: "contract_type"
+      description: "合同期限类型必须明确"
+    - field: "job_position"
+      description: "工作岗位必须明确"
+    - field: "job_location"
+      description: "工作地点必须明确"
+    - field: "salary_amount"
+      description: "劳动报酬必须明确"
+    - field: "working_hours_type"
+      description: "工作时间必须明确"
+    - field: "social_insurance"
+      description: "社会保险必须约定"
+  
+  signatures:
+    - party: "用人单位"
+      field: "employer_name"
+      required: true
+      description: "用人单位必须盖章"
+    - party: "劳动者"
+      field: "employee_name"
+      required: true
+      description: "劳动者必须签字"
+  
+  date_requirement:
+    field: "contract_date"
+    required: true
+    description: "合同必须注明签订日期"
+  
+  legal_tips:
+    - "劳动合同应当采用书面形式"
+    - "试用期不得超过法定期限：3个月以下合同无试用期，3个月以上1年以下合同试用期不超过1个月，1年以上3年以下合同试用期不超过2个月，3年以上及无固定期限合同试用期不超过6个月"
+    - "试用期工资不得低于正式工资的80%，且不得低于当地最低工资标准"
+    - "用人单位应当依法为劳动者缴纳社会保险"
+    - "标准工时制下，每日工作时间不超过8小时，每周工作时间不超过44小时"
+    - "用人单位应当保证劳动者每周至少休息1日"
+    - "劳动合同一式两份，用人单位和劳动者各执一份"
+
+# 交互式问答流程
+interactive_flow:
+  steps:
+    - step: 1
+      title: "用人单位信息"
+      fields:
+        - employer_name
+        - employer_legal_representative
+        - employer_address
+        - employer_contact
+      description: "请提供用人单位的基本信息"
+      
+    - step: 2
+      title: "劳动者信息"
+      fields:
+        - employee_name
+        - employee_id
+        - employee_address
+        - employee_phone
+      description: "请提供劳动者的基本信息"
+      
+    - step: 3
+      title: "合同期限"
+      fields:
+        - contract_type
+        - contract_start_date
+        - contract_end_date
+      description: "请提供劳动合同期限信息"
+      
+    - step: 4
+      title: "工作内容"
+      fields:
+        - job_position
+        - job_location
+        - job_description
+        - working_hours_type
+        - working_hours_detail
+      description: "请提供工作内容和工作时间信息"
+      
+    - step: 5
+      title: "劳动报酬"
+      fields:
+        - salary_amount
+        - salary_structure
+        - salary_payment_date
+        - bonus_welfare
+      description: "请提供劳动报酬相关信息"
+      
+    - step: 6
+      title: "社会保险和试用期"
+      fields:
+        - social_insurance
+        - housing_fund
+        - probation_period
+        - probation_salary
+      description: "请提供社会保险和试用期信息"
+      
+    - step: 7
+      title: "其他条款"
+      fields:
+        - labor_protection
+        - confidentiality_clause
+        - non_compete_clause
+        - training_agreement
+        - other_agreements
+      description: "请提供其他约定条款"
+      
+    - step: 8
+      title: "签署信息"
+      fields:
+        - contract_date
+      description: "请提供合同签署信息"
+
+# 模板文件
+template:
+  file: "templates/labor_contract.docx"
+  engine: "python-docx"
+  
+# 验证规则
+validation_rules:
+  - rule: "contract_end_after_start"
+    description: "合同结束日期必须晚于开始日期"
+    fields:
+      - contract_start_date
+      - contract_end_date
+    
+  - rule: "probation_salary_check"
+    description: "试用期工资不得低于正式工资的80%"
+    fields:
+      - probation_salary
+      - salary_amount
+    warning: true
+    
+  - rule: "probation_period_legal"
+    description: "试用期期限应符合法律规定"
+    fields:
+      - contract_type
+      - contract_start_date
+      - contract_end_date
+      - probation_period
+    warning: true

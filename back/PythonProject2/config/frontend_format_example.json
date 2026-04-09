@@ -1,0 +1,822 @@
+{
+  "header": {
+    "file_name": "测试租赁合同.docx",
+    "contract_type": "租赁合同",
+    "risk_level": "极高风险",
+    "risk_badge": "🔴",
+    "overall_score": 28,
+    "confidence": 1.0
+  },
+  "issues_summary": {
+    "total": 15,
+    "critical": 4,
+    "serious": 7,
+    "normal": 4,
+    "tip": 0,
+    "items": [
+      {
+        "id": 1,
+        "type": "风险问题",
+        "severity": "致命",
+        "icon": "⚠️",
+        "color": "red",
+        "title": "风险条款：自行决定",
+        "description": "甲方可以自行决定是否退还押金。",
+        "location": "详见合同",
+        "suggestion": "建议删除或修改该风险条款"
+      },
+      {
+        "id": 2,
+        "type": "风险问题",
+        "severity": "致命",
+        "icon": "⚠️",
+        "color": "red",
+        "title": "风险条款：不得提出",
+        "description": "乙方不得提出异议。",
+        "location": "详见合同",
+        "suggestion": "建议删除或修改该风险条款"
+      },
+      {
+        "id": 3,
+        "type": "风险问题",
+        "severity": "致命",
+        "icon": "⚠️",
+        "color": "red",
+        "title": "风险条款：仅需",
+        "description": "甲方违约的，仅需支付500元违约金。",
+        "location": "详见合同",
+        "suggestion": "建议删除或修改该风险条款"
+      },
+      {
+        "id": 4,
+        "type": "公平性问题",
+        "severity": "致命",
+        "icon": "⚖️",
+        "color": "red",
+        "title": "限制权利",
+        "description": "过度限制一方的合法权利，违反公平原则",
+        "location": "乙方。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n...",
+        "suggestion": "建议删除或修改该条款，保障双方的合法权利"
+      },
+      {
+        "id": 5,
+        "type": "风险问题",
+        "severity": "严重",
+        "icon": "⚠️",
+        "color": "orange",
+        "title": "限制权利",
+        "description": "过度限制一方的合法权利",
+        "location": "。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n乙方...",
+        "suggestion": "建议修改该不合理条款"
+      },
+      {
+        "id": 6,
+        "type": "完整性问题",
+        "severity": "严重",
+        "icon": "📋",
+        "color": "orange",
+        "title": "缺少必要要素：合同标的",
+        "description": "合同缺少必要要素：合同标的",
+        "location": "详见合同",
+        "suggestion": "建议补充合同标的"
+      },
+      {
+        "id": 7,
+        "type": "完整性问题",
+        "severity": "严重",
+        "icon": "📋",
+        "color": "orange",
+        "title": "缺少必要要素：合同价款",
+        "description": "合同缺少必要要素：合同价款",
+        "location": "详见合同",
+        "suggestion": "建议补充合同价款"
+      },
+      {
+        "id": 8,
+        "type": "严谨性问题",
+        "severity": "严重",
+        "icon": "📝",
+        "color": "orange",
+        "title": "甲方身份证号缺失",
+        "description": "未找到甲方的身份证号或统一社会信用代码",
+        "location": "详见合同",
+        "suggestion": "建议补充甲方的身份证号（个人）或统一社会信用代码（企业）"
+      },
+      {
+        "id": 9,
+        "type": "严谨性问题",
+        "severity": "严重",
+        "icon": "📝",
+        "color": "orange",
+        "title": "乙方身份证号缺失",
+        "description": "未找到乙方的身份证号或统一社会信用代码",
+        "location": "详见合同",
+        "suggestion": "建议补充乙方的身份证号（个人）或统一社会信用代码（企业）"
+      },
+      {
+        "id": 10,
+        "type": "公平性问题",
+        "severity": "严重",
+        "icon": "⚖️",
+        "color": "orange",
+        "title": "权利分配不均",
+        "description": "甲方权利条款2处，乙方权利条款0处，差异较大",
+        "location": "详见合同",
+        "suggestion": "建议平衡双方权利，确保合同公平性"
+      },
+      {
+        "id": 11,
+        "type": "公平性问题",
+        "severity": "严重",
+        "icon": "⚖️",
+        "color": "orange",
+        "title": "义务分配不均",
+        "description": "甲方义务条款0处，乙方义务条款4处，差异较大",
+        "location": "详见合同",
+        "suggestion": "建议平衡双方义务，避免单方面承担过多责任"
+      },
+      {
+        "id": 12,
+        "type": "严谨性问题",
+        "severity": "一般",
+        "icon": "📝",
+        "color": "yellow",
+        "title": "模糊表述",
+        "description": "使用了模糊表述'大约'，可能导致理解歧义",
+        "location": "\n租赁期限为2026-03-01至2027年2月28日，共计大约12个月。\n\n第三条 租金\n月租金为...",
+        "suggestion": "建议使用明确具体的表述替代'大约'"
+      },
+      {
+        "id": 13,
+        "type": "严谨性问题",
+        "severity": "一般",
+        "icon": "📝",
+        "color": "yellow",
+        "title": "不明确金额",
+        "description": "使用了不明确金额'若干'，可能导致理解歧义",
+        "location": "共计大约12个月。\n\n第三条 租金\n月租金为5000元，押金若干元。\n\n第四条 甲方权利\n甲方有权随...",
+        "suggestion": "建议使用明确具体的表述替代'若干'"
+      },
+      {
+        "id": 14,
+        "type": "严谨性问题",
+        "severity": "一般",
+        "icon": "📝",
+        "color": "yellow",
+        "title": "甲方联系电话缺失",
+        "description": "未找到甲方的联系电话",
+        "location": "详见合同",
+        "suggestion": "建议补充甲方的联系电话"
+      },
+      {
+        "id": 15,
+        "type": "严谨性问题",
+        "severity": "一般",
+        "icon": "📝",
+        "color": "yellow",
+        "title": "乙方联系电话缺失",
+        "description": "未找到乙方的联系电话",
+        "location": "详见合同",
+        "suggestion": "建议补充乙方的联系电话"
+      }
+    ]
+  },
+  "key_info": {
+    "parties": {
+      "party_a": {
+        "label": "出租方",
+        "name": "张三",
+        "id_number": "未提供",
+        "address": "未提供",
+        "phone": "未提供"
+      },
+      "party_b": {
+        "label": "承租方",
+        "name": "李四",
+        "id_number": "未提供",
+        "address": "未提供",
+        "phone": "未提供"
+      }
+    },
+    "key_terms": []
+  },
+  "scores": {
+    "overall": {
+      "score": 28,
+      "level": "很差",
+      "color": "red",
+      "description": "合同存在严重问题"
+    },
+    "dimensions": [
+      {
+        "name": "风险评分",
+        "score": 0,
+        "level": "极高风险",
+        "color": "red",
+        "icon": "⚠️"
+      },
+      {
+        "name": "严谨性",
+        "score": 38,
+        "level": "较差",
+        "color": "red",
+        "icon": "📝"
+      },
+      {
+        "name": "公平性",
+        "score": 56,
+        "level": "存在不公平条款",
+        "color": "orange",
+        "icon": "⚖️"
+      }
+    ]
+  },
+  "actions": {
+    "primary": {
+      "text": "拒绝签署",
+      "type": "danger",
+      "reason": "存在致命问题，强烈建议拒绝签署或要求重大修改"
+    },
+    "secondary": [
+      {
+        "text": "查看详细报告",
+        "type": "default"
+      },
+      {
+        "text": "导出PDF报告",
+        "type": "default"
+      },
+      {
+        "text": "继续上传",
+        "type": "default"
+      }
+    ]
+  },
+  "statistics": {
+    "by_severity": {
+      "致命": 4,
+      "严重": 7,
+      "一般": 4,
+      "提示": 0
+    },
+    "by_type": {
+      "风险问题": 4,
+      "公平性问题": 3,
+      "严谨性问题": 6,
+      "完整性问题": 2
+    }
+  },
+  "raw_data": {
+    "contract_type": "租赁合同",
+    "confidence": 1.0,
+    "basic_info": {
+      "party_a": "张三",
+      "party_b": "李四",
+      "dates": [
+        "2027年2月28日",
+        "2026年2月1日"
+      ],
+      "amounts": [
+        "5000元",
+        "500元"
+      ]
+    },
+    "scores": {
+      "overall": {
+        "score": 28,
+        "level": "很差"
+      },
+      "risk": {
+        "score": 0,
+        "level": "极高风险"
+      },
+      "rigor": {
+        "score": 38,
+        "level": "较差"
+      },
+      "fairness": {
+        "score": 56,
+        "level": "存在不公平条款"
+      }
+    },
+    "risk_clauses": [
+      {
+        "level": "极高风险",
+        "keyword": "自行决定",
+        "clause": "甲方可以自行决定是否退还押金。",
+        "position": 173
+      },
+      {
+        "level": "极高风险",
+        "keyword": "不得提出",
+        "clause": "乙方不得提出异议。",
+        "position": 219
+      },
+      {
+        "level": "极高风险",
+        "keyword": "仅需",
+        "clause": "甲方违约的，仅需支付500元违约金。",
+        "position": 274
+      }
+    ],
+    "unfair_clauses": [
+      {
+        "name": "限制权利",
+        "severity": "高",
+        "description": "过度限制一方的合法权利",
+        "matched_text": "不得提出异议",
+        "context": "。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n乙方不得提出异议。\n乙方必须服从甲方的一切安排。\n\n第六条 违约责任\n乙方违约的，应支付月租金5倍的违约金。\n甲方违",
+        "position": 222
+      }
+    ],
+    "missing_elements": [
+      {
+        "name": "合同标的",
+        "severity": "高",
+        "description": "合同缺少必要要素：合同标的"
+      },
+      {
+        "name": "合同价款",
+        "severity": "高",
+        "description": "合同缺少必要要素：合同价款"
+      }
+    ],
+    "rigor_analysis": {
+      "score": 38,
+      "level": "较差",
+      "issues": [
+        {
+          "category": "法律术语",
+          "type": "模糊表述",
+          "severity": "中",
+          "matched_text": "大约",
+          "context": "\n租赁期限为2026-03-01至2027年2月28日，共计大约12个月。\n\n第三条 租金\n月租金为5000元，押金若干元。",
+          "description": "使用了模糊表述'大约'，可能导致理解歧义",
+          "suggestion": "建议使用明确具体的表述替代'大约'"
+        },
+        {
+          "category": "法律术语",
+          "type": "不明确金额",
+          "severity": "中",
+          "matched_text": "若干",
+          "context": "共计大约12个月。\n\n第三条 租金\n月租金为5000元，押金若干元。\n\n第四条 甲方权利\n甲方有权随时解除本合同，无需提前通",
+          "description": "使用了不明确金额'若干'，可能导致理解歧义",
+          "suggestion": "建议使用明确具体的表述替代'若干'"
+        },
+        {
+          "category": "身份信息",
+          "type": "甲方身份证号缺失",
+          "severity": "高",
+          "description": "未找到甲方的身份证号或统一社会信用代码",
+          "suggestion": "建议补充甲方的身份证号（个人）或统一社会信用代码（企业）"
+        },
+        {
+          "category": "联系方式",
+          "type": "甲方联系电话缺失",
+          "severity": "中",
+          "description": "未找到甲方的联系电话",
+          "suggestion": "建议补充甲方的联系电话"
+        },
+        {
+          "category": "身份信息",
+          "type": "乙方身份证号缺失",
+          "severity": "高",
+          "description": "未找到乙方的身份证号或统一社会信用代码",
+          "suggestion": "建议补充乙方的身份证号（个人）或统一社会信用代码（企业）"
+        },
+        {
+          "category": "联系方式",
+          "type": "乙方联系电话缺失",
+          "severity": "中",
+          "description": "未找到乙方的联系电话",
+          "suggestion": "建议补充乙方的联系电话"
+        }
+      ],
+      "issue_count": 6,
+      "summary": "法律严谨性评分：38分（较差），发现6个严谨性问题"
+    },
+    "fairness_analysis": {
+      "score": 56,
+      "level": "存在不公平条款",
+      "issues": [
+        {
+          "category": "公平性",
+          "type": "限制权利",
+          "severity": "极高",
+          "matched_text": "乙方不得提出",
+          "context": "乙方。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n乙方不得提出异议。\n乙方必须服从甲方的一切安排。\n\n第六条 违约责任\n乙方违约的，应支付月租金5倍的违约金。\n甲",
+          "description": "过度限制一方的合法权利，违反公平原则",
+          "suggestion": "建议删除或修改该条款，保障双方的合法权利"
+        },
+        {
+          "category": "权利对等性",
+          "type": "权利分配不均",
+          "severity": "高",
+          "description": "甲方权利条款2处，乙方权利条款0处，差异较大",
+          "suggestion": "建议平衡双方权利，确保合同公平性"
+        },
+        {
+          "category": "义务对等性",
+          "type": "义务分配不均",
+          "severity": "高",
+          "description": "甲方义务条款0处，乙方义务条款4处，差异较大",
+          "suggestion": "建议平衡双方义务，避免单方面承担过多责任"
+        }
+      ],
+      "issue_count": 3,
+      "rights_distribution": {
+        "party_a_rights": 2,
+        "party_b_rights": 0,
+        "balance": "不平衡"
+      },
+      "obligations_distribution": {
+        "party_a_obligations": 0,
+        "party_b_obligations": 4,
+        "balance": "不平衡"
+      },
+      "weak_party_protection": [
+        "包含提前通知条款"
+      ],
+      "summary": "公平性评分：56分（存在不公平条款），发现3个公平性问题"
+    },
+    "issues": {
+      "by_severity": {
+        "致命": [
+          {
+            "type": "合法性",
+            "severity": "致命",
+            "title": "风险条款：自行决定",
+            "description": "甲方可以自行决定是否退还押金。",
+            "suggestion": "建议删除或修改该风险条款"
+          },
+          {
+            "type": "合法性",
+            "severity": "致命",
+            "title": "风险条款：不得提出",
+            "description": "乙方不得提出异议。",
+            "suggestion": "建议删除或修改该风险条款"
+          },
+          {
+            "type": "合法性",
+            "severity": "致命",
+            "title": "风险条款：仅需",
+            "description": "甲方违约的，仅需支付500元违约金。",
+            "suggestion": "建议删除或修改该风险条款"
+          },
+          {
+            "type": "公平性",
+            "severity": "致命",
+            "title": "限制权利",
+            "description": "过度限制一方的合法权利，违反公平原则",
+            "suggestion": "建议删除或修改该条款，保障双方的合法权利",
+            "context": "乙方。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n乙方不得提出异议。\n乙方必须服从甲方的一切安排。\n\n第六条 违约责任\n乙方违约的，应支付月租金5倍的违约金。\n甲"
+          }
+        ],
+        "严重": [
+          {
+            "type": "合法性",
+            "severity": "严重",
+            "title": "限制权利",
+            "description": "过度限制一方的合法权利",
+            "context": "。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n乙方不得提出异议。\n乙方必须服从甲方的一切安排。\n\n第六条 违约责任\n乙方违约的，应支付月租金5倍的违约金。\n甲方违",
+            "suggestion": "建议修改该不合理条款"
+          },
+          {
+            "type": "完整性",
+            "severity": "严重",
+            "title": "缺少必要要素：合同标的",
+            "description": "合同缺少必要要素：合同标的",
+            "suggestion": "建议补充合同标的"
+          },
+          {
+            "type": "完整性",
+            "severity": "严重",
+            "title": "缺少必要要素：合同价款",
+            "description": "合同缺少必要要素：合同价款",
+            "suggestion": "建议补充合同价款"
+          },
+          {
+            "type": "严谨性",
+            "severity": "严重",
+            "title": "甲方身份证号缺失",
+            "description": "未找到甲方的身份证号或统一社会信用代码",
+            "suggestion": "建议补充甲方的身份证号（个人）或统一社会信用代码（企业）"
+          },
+          {
+            "type": "严谨性",
+            "severity": "严重",
+            "title": "乙方身份证号缺失",
+            "description": "未找到乙方的身份证号或统一社会信用代码",
+            "suggestion": "建议补充乙方的身份证号（个人）或统一社会信用代码（企业）"
+          },
+          {
+            "type": "公平性",
+            "severity": "严重",
+            "title": "权利分配不均",
+            "description": "甲方权利条款2处，乙方权利条款0处，差异较大",
+            "suggestion": "建议平衡双方权利，确保合同公平性"
+          },
+          {
+            "type": "公平性",
+            "severity": "严重",
+            "title": "义务分配不均",
+            "description": "甲方义务条款0处，乙方义务条款4处，差异较大",
+            "suggestion": "建议平衡双方义务，避免单方面承担过多责任"
+          }
+        ],
+        "一般": [
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "模糊表述",
+            "description": "使用了模糊表述'大约'，可能导致理解歧义",
+            "suggestion": "建议使用明确具体的表述替代'大约'",
+            "context": "\n租赁期限为2026-03-01至2027年2月28日，共计大约12个月。\n\n第三条 租金\n月租金为5000元，押金若干元。"
+          },
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "不明确金额",
+            "description": "使用了不明确金额'若干'，可能导致理解歧义",
+            "suggestion": "建议使用明确具体的表述替代'若干'",
+            "context": "共计大约12个月。\n\n第三条 租金\n月租金为5000元，押金若干元。\n\n第四条 甲方权利\n甲方有权随时解除本合同，无需提前通"
+          },
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "甲方联系电话缺失",
+            "description": "未找到甲方的联系电话",
+            "suggestion": "建议补充甲方的联系电话"
+          },
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "乙方联系电话缺失",
+            "description": "未找到乙方的联系电话",
+            "suggestion": "建议补充乙方的联系电话"
+          }
+        ],
+        "提示": []
+      },
+      "by_type": {
+        "合法性": [
+          {
+            "type": "合法性",
+            "severity": "致命",
+            "title": "风险条款：自行决定",
+            "description": "甲方可以自行决定是否退还押金。",
+            "suggestion": "建议删除或修改该风险条款"
+          },
+          {
+            "type": "合法性",
+            "severity": "致命",
+            "title": "风险条款：不得提出",
+            "description": "乙方不得提出异议。",
+            "suggestion": "建议删除或修改该风险条款"
+          },
+          {
+            "type": "合法性",
+            "severity": "致命",
+            "title": "风险条款：仅需",
+            "description": "甲方违约的，仅需支付500元违约金。",
+            "suggestion": "建议删除或修改该风险条款"
+          },
+          {
+            "type": "合法性",
+            "severity": "严重",
+            "title": "限制权利",
+            "description": "过度限制一方的合法权利",
+            "context": "。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n乙方不得提出异议。\n乙方必须服从甲方的一切安排。\n\n第六条 违约责任\n乙方违约的，应支付月租金5倍的违约金。\n甲方违",
+            "suggestion": "建议修改该不合理条款"
+          }
+        ],
+        "公平性": [
+          {
+            "type": "公平性",
+            "severity": "致命",
+            "title": "限制权利",
+            "description": "过度限制一方的合法权利，违反公平原则",
+            "suggestion": "建议删除或修改该条款，保障双方的合法权利",
+            "context": "乙方。\n甲方可以自行决定是否退还押金。\n\n第五条 乙方义务\n乙方应当按时支付租金。\n乙方不得转租。\n乙方不得提出异议。\n乙方必须服从甲方的一切安排。\n\n第六条 违约责任\n乙方违约的，应支付月租金5倍的违约金。\n甲"
+          },
+          {
+            "type": "公平性",
+            "severity": "严重",
+            "title": "权利分配不均",
+            "description": "甲方权利条款2处，乙方权利条款0处，差异较大",
+            "suggestion": "建议平衡双方权利，确保合同公平性"
+          },
+          {
+            "type": "公平性",
+            "severity": "严重",
+            "title": "义务分配不均",
+            "description": "甲方义务条款0处，乙方义务条款4处，差异较大",
+            "suggestion": "建议平衡双方义务，避免单方面承担过多责任"
+          }
+        ],
+        "严谨性": [
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "模糊表述",
+            "description": "使用了模糊表述'大约'，可能导致理解歧义",
+            "suggestion": "建议使用明确具体的表述替代'大约'",
+            "context": "\n租赁期限为2026-03-01至2027年2月28日，共计大约12个月。\n\n第三条 租金\n月租金为5000元，押金若干元。"
+          },
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "不明确金额",
+            "description": "使用了不明确金额'若干'，可能导致理解歧义",
+            "suggestion": "建议使用明确具体的表述替代'若干'",
+            "context": "共计大约12个月。\n\n第三条 租金\n月租金为5000元，押金若干元。\n\n第四条 甲方权利\n甲方有权随时解除本合同，无需提前通"
+          },
+          {
+            "type": "严谨性",
+            "severity": "严重",
+            "title": "甲方身份证号缺失",
+            "description": "未找到甲方的身份证号或统一社会信用代码",
+            "suggestion": "建议补充甲方的身份证号（个人）或统一社会信用代码（企业）"
+          },
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "甲方联系电话缺失",
+            "description": "未找到甲方的联系电话",
+            "suggestion": "建议补充甲方的联系电话"
+          },
+          {
+            "type": "严谨性",
+            "severity": "严重",
+            "title": "乙方身份证号缺失",
+            "description": "未找到乙方的身份证号或统一社会信用代码",
+            "suggestion": "建议补充乙方的身份证号（个人）或统一社会信用代码（企业）"
+          },
+          {
+            "type": "严谨性",
+            "severity": "一般",
+            "title": "乙方联系电话缺失",
+            "description": "未找到乙方的联系电话",
+            "suggestion": "建议补充乙方的联系电话"
+          }
+        ],
+        "完整性": [
+          {
+            "type": "完整性",
+            "severity": "严重",
+            "title": "缺少必要要素：合同标的",
+            "description": "合同缺少必要要素：合同标的",
+            "suggestion": "建议补充合同标的"
+          },
+          {
+            "type": "完整性",
+            "severity": "严重",
+            "title": "缺少必要要素：合同价款",
+            "description": "合同缺少必要要素：合同价款",
+            "suggestion": "建议补充合同价款"
+          }
+        ]
+      },
+      "total": 15,
+      "critical_count": 4,
+      "serious_count": 7,
+      "normal_count": 4,
+      "tip_count": 0
+    },
+    "suggestions": [
+      {
+        "priority": "紧急",
+        "category": "致命问题",
+        "title": "发现4个致命问题，强烈建议拒绝签署或要求重大修改",
+        "items": [
+          {
+            "issue": "风险条款：自行决定",
+            "action": "建议删除或修改该风险条款"
+          },
+          {
+            "issue": "风险条款：不得提出",
+            "action": "建议删除或修改该风险条款"
+          },
+          {
+            "issue": "风险条款：仅需",
+            "action": "建议删除或修改该风险条款"
+          },
+          {
+            "issue": "限制权利",
+            "action": "建议删除或修改该条款，保障双方的合法权利"
+          }
+        ]
+      },
+      {
+        "priority": "重要",
+        "category": "严重问题",
+        "title": "发现7个严重问题，建议与对方协商修改",
+        "items": [
+          {
+            "issue": "限制权利",
+            "action": "建议修改该不合理条款"
+          },
+          {
+            "issue": "缺少必要要素：合同标的",
+            "action": "建议补充合同标的"
+          },
+          {
+            "issue": "缺少必要要素：合同价款",
+            "action": "建议补充合同价款"
+          },
+          {
+            "issue": "甲方身份证号缺失",
+            "action": "建议补充甲方的身份证号（个人）或统一社会信用代码（企业）"
+          },
+          {
+            "issue": "乙方身份证号缺失",
+            "action": "建议补充乙方的身份证号（个人）或统一社会信用代码（企业）"
+          }
+        ]
+      },
+      {
+        "priority": "重要",
+        "category": "公平性改进",
+        "title": "合同存在公平性问题，建议进行以下调整",
+        "items": [
+          {
+            "issue": "限制权利",
+            "action": "建议删除或修改该条款，保障双方的合法权利"
+          },
+          {
+            "issue": "权利分配不均",
+            "action": "建议平衡双方权利，确保合同公平性"
+          },
+          {
+            "issue": "义务分配不均",
+            "action": "建议平衡双方义务，避免单方面承担过多责任"
+          }
+        ]
+      },
+      {
+        "priority": "一般",
+        "category": "严谨性改进",
+        "title": "建议提高合同的法律严谨性",
+        "items": [
+          {
+            "issue": "模糊表述",
+            "action": "建议使用明确具体的表述替代'大约'"
+          },
+          {
+            "issue": "不明确金额",
+            "action": "建议使用明确具体的表述替代'若干'"
+          },
+          {
+            "issue": "甲方身份证号缺失",
+            "action": "建议补充甲方的身份证号（个人）或统一社会信用代码（企业）"
+          }
+        ]
+      },
+      {
+        "priority": "一般",
+        "category": "完整性改进",
+        "title": "建议补充缺失的必要要素",
+        "items": [
+          {
+            "issue": "缺少必要要素：合同标的",
+            "action": "建议补充合同标的"
+          },
+          {
+            "issue": "缺少必要要素：合同价款",
+            "action": "建议补充合同价款"
+          }
+        ]
+      },
+      {
+        "priority": "提示",
+        "category": "通用建议",
+        "title": "签署前的注意事项",
+        "items": [
+          {
+            "issue": "专业审查",
+            "action": "建议咨询专业律师进行详细审查"
+          },
+          {
+            "issue": "证据保全",
+            "action": "建议保留合同原件及所有相关证据材料"
+          },
+          {
+            "issue": "仔细阅读",
+            "action": "建议逐条仔细阅读全部条款，确保理解无误"
+          },
+          {
+            "issue": "协商修改",
+            "action": "如有疑问或不满意的条款，应与对方充分协商"
+          }
+        ]
+      }
+    ],
+    "summary": "本合同识别为【租赁合同】。综合评分28分（很差）。其中：风险评分0分（极高风险）、严谨性38分（较差）、公平性56分（存在不公平条款）。共发现15个问题：致命4个、严重7个、一般4个、提示0个。⚠️ 存在致命问题，强烈建议拒绝签署或要求重大修改。",
+    "file_info": {
+      "filename": "测试租赁合同.docx",
+      "file_type": "docx",
+      "file_size": 898,
+      "text_length": 362
+    }
+  }
+}

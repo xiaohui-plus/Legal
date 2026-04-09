@@ -1,0 +1,324 @@
+# 文书配置示例 - 租赁合同
+document_type: rental-contract
+document_name: 房屋租赁合同
+version: 1.0.0
+description: 标准房屋租赁合同模板
+category: 合同类
+template_file: rental_contract.docx
+
+# 字段定义
+fields:
+  # 出租方信息
+  lessor_name:
+    label: 出租方姓名
+    type: text
+    required: true
+    placeholder: 请输入出租方姓名
+    description: 房屋所有权人或授权出租人
+    example: 张三
+    validation:
+      min: 2
+      max: 50
+  
+  lessor_id_card:
+    label: 出租方身份证号
+    type: id_card
+    required: true
+    placeholder: 请输入18位身份证号
+    example: 110101199001011234
+    validation:
+      pattern: "^[1-9]\\d{5}(18|19|20)\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\d{3}[\\dXx]$"
+  
+  lessor_phone:
+    label: 出租方联系电话
+    type: phone
+    required: true
+    placeholder: 请输入11位手机号
+    example: 13800138000
+    validation:
+      pattern: "^1[3-9]\\d{9}$"
+  
+  # 承租方信息
+  lessee_name:
+    label: 承租方姓名
+    type: text
+    required: true
+    placeholder: 请输入承租方姓名
+    example: 李四
+    validation:
+      min: 2
+      max: 50
+  
+  lessee_id_card:
+    label: 承租方身份证号
+    type: id_card
+    required: true
+    placeholder: 请输入18位身份证号
+    example: 110101199101011234
+  
+  lessee_phone:
+    label: 承租方联系电话
+    type: phone
+    required: true
+    placeholder: 请输入11位手机号
+    example: 13900139000
+  
+  # 房屋信息
+  property_address:
+    label: 房屋地址
+    type: address
+    required: true
+    placeholder: 请输入详细地址
+    description: 包括省市区街道门牌号
+    example: 北京市朝阳区XX路XX号XX小区X栋X单元XXX室
+    validation:
+      min: 10
+      max: 200
+  
+  property_area:
+    label: 房屋面积
+    type: number
+    required: true
+    placeholder: 请输入建筑面积（平方米）
+    example: 80.5
+    validation:
+      min: 10
+      max: 1000
+  
+  property_structure:
+    label: 房屋结构
+    type: select
+    required: false
+    description: 房屋户型
+    example: 两室一厅
+    validation:
+      options:
+        - 一室
+        - 一室一厅
+        - 两室一厅
+        - 两室两厅
+        - 三室一厅
+        - 三室两厅
+        - 其他
+  
+  # 租赁条款
+  rent_amount:
+    label: 月租金
+    type: money
+    required: true
+    placeholder: 请输入月租金金额（元）
+    example: 3000
+    description: 每月应支付的租金
+    validation:
+      min: 100
+      max: 1000000
+  
+  rent_payment_day:
+    label: 租金支付日
+    type: number
+    required: true
+    placeholder: 每月几号支付租金
+    example: 5
+    description: 每月的第几天支付租金
+    validation:
+      min: 1
+      max: 28
+  
+  deposit_amount:
+    label: 押金金额
+    type: money
+    required: true
+    placeholder: 请输入押金金额（元）
+    example: 3000
+    description: 一次性支付的押金
+    validation:
+      min: 0
+      max: 1000000
+  
+  lease_start_date:
+    label: 租赁开始日期
+    type: date
+    required: true
+    placeholder: 请选择租赁开始日期
+    example: 2026-03-01
+  
+  lease_end_date:
+    label: 租赁结束日期
+    type: date
+    required: true
+    placeholder: 请选择租赁结束日期
+    example: 2027-02-28
+    depends_on:
+      - lease_start_date
+  
+  lease_term_months:
+    label: 租赁期限（月）
+    type: number
+    required: false
+    placeholder: 自动计算或手动输入
+    example: 12
+    description: 根据开始和结束日期自动计算
+  
+  # 其他条款
+  utilities_responsibility:
+    label: 水电费承担方
+    type: select
+    required: true
+    description: 水电燃气等费用由谁承担
+    validation:
+      options:
+        - 承租方承担
+        - 出租方承担
+        - 双方协商
+  
+  property_usage:
+    label: 房屋用途
+    type: select
+    required: true
+    description: 房屋的使用用途
+    validation:
+      options:
+        - 居住
+        - 办公
+        - 商业
+        - 其他
+  
+  special_agreement:
+    label: 特别约定
+    type: multiline
+    required: false
+    placeholder: 请输入双方的特别约定事项
+    description: 其他需要约定的事项
+    example: 1. 房屋内家具家电清单...\n2. 维修责任约定...
+  
+  # 签署信息
+  contract_date:
+    label: 合同签订日期
+    type: date
+    required: true
+    placeholder: 请选择合同签订日期
+    example: 2026-02-15
+
+# 法律效力要素
+legal_validity:
+  required_elements:
+    - element: 当事人信息
+      description: 出租方和承租方的完整身份信息
+      fields:
+        - lessor_name
+        - lessor_id_card
+        - lessee_name
+        - lessee_id_card
+      validation_rule: 必须包含双方姓名和身份证号
+    
+    - element: 租赁标的
+      description: 明确的房屋地址和面积
+      fields:
+        - property_address
+        - property_area
+      validation_rule: 地址必须详细到门牌号
+    
+    - element: 租金条款
+      description: 明确的租金金额和支付方式
+      fields:
+        - rent_amount
+        - rent_payment_day
+        - deposit_amount
+      validation_rule: 租金和押金必须明确
+    
+    - element: 租赁期限
+      description: 明确的起止日期
+      fields:
+        - lease_start_date
+        - lease_end_date
+      validation_rule: 结束日期必须晚于开始日期
+    
+    - element: 签署日期
+      description: 合同签订的日期
+      fields:
+        - contract_date
+      validation_rule: 签订日期不能晚于租赁开始日期
+  
+  format_requirements:
+    - requirement: 合同必须由双方签字或盖章
+      severity: error
+    - requirement: 建议使用黑色签字笔签署
+      severity: warning
+    - requirement: 建议保留合同原件
+      severity: info
+  
+  legal_risks:
+    - 请确保出租方具有房屋所有权或合法出租权
+    - 建议查验房产证原件
+    - 押金金额一般不超过3个月租金
+    - 建议约定房屋现状和设施清单
+    - 建议明确违约责任和解除条件
+
+# 交互式问答流程
+workflow:
+  steps:
+    - step_id: step1
+      title: 出租方信息
+      description: 请填写出租方（房东）的基本信息
+      fields:
+        - lessor_name
+        - lessor_id_card
+        - lessor_phone
+    
+    - step_id: step2
+      title: 承租方信息
+      description: 请填写承租方（租客）的基本信息
+      fields:
+        - lessee_name
+        - lessee_id_card
+        - lessee_phone
+    
+    - step_id: step3
+      title: 房屋信息
+      description: 请填写租赁房屋的详细信息
+      fields:
+        - property_address
+        - property_area
+        - property_structure
+    
+    - step_id: step4
+      title: 租金条款
+      description: 请填写租金相关信息
+      fields:
+        - rent_amount
+        - rent_payment_day
+        - deposit_amount
+    
+    - step_id: step5
+      title: 租赁期限
+      description: 请填写租赁的起止时间
+      fields:
+        - lease_start_date
+        - lease_end_date
+        - lease_term_months
+    
+    - step_id: step6
+      title: 其他条款
+      description: 请填写其他约定事项
+      fields:
+        - utilities_responsibility
+        - property_usage
+        - special_agreement
+    
+    - step_id: step7
+      title: 签署信息
+      description: 请填写合同签订日期
+      fields:
+        - contract_date
+  
+  completion_message: 恭喜！所有信息已填写完成。请仔细核对后生成合同。
+
+# 元数据
+metadata:
+  author: Legal AI System
+  created_at: 2026-02-01T00:00:00Z
+  updated_at: 2026-02-01T00:00:00Z
+  tags:
+    - 租赁
+    - 合同
+    - 房屋

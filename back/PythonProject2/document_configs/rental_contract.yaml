@@ -1,0 +1,453 @@
+# 租赁合同配置文件
+document_name: "租赁合同"
+document_type: "rental_contract"
+description: "房屋租赁合同，适用于住宅或商业用房的租赁"
+category: "合同类"
+version: "1.0"
+
+# 字段定义
+fields:
+  # 出租方信息
+  lessor_name:
+    label: "出租方姓名/名称"
+    type: "string"
+    required: true
+    description: "出租方的完整姓名或公司名称"
+    example: "张三"
+    validation:
+      min_length: 2
+      max_length: 50
+    legal_importance: "high"
+    prompt: "请提供出租方的完整姓名或公司名称"
+    
+  lessor_id:
+    label: "出租方身份证号/统一社会信用代码"
+    type: "string"
+    required: true
+    description: "个人提供身份证号，公司提供统一社会信用代码"
+    example: "110101199001011234"
+    validation:
+      pattern: "^[0-9X]{15,18}$|^[0-9A-Z]{18}$"
+    legal_importance: "high"
+    prompt: "请提供出租方的身份证号（个人）或统一社会信用代码（公司）"
+    
+  lessor_address:
+    label: "出租方联系地址"
+    type: "string"
+    required: true
+    description: "出租方的详细联系地址"
+    example: "北京市朝阳区XX路XX号"
+    legal_importance: "medium"
+    prompt: "请提供出租方的联系地址"
+    
+  lessor_phone:
+    label: "出租方联系电话"
+    type: "string"
+    required: true
+    description: "出租方的手机号码或固定电话"
+    example: "13800138000"
+    validation:
+      pattern: "^1[3-9]\\d{9}$|^0\\d{2,3}-?\\d{7,8}$"
+    legal_importance: "medium"
+    prompt: "请提供出租方的联系电话"
+  
+  # 承租方信息
+  lessee_name:
+    label: "承租方姓名/名称"
+    type: "string"
+    required: true
+    description: "承租方的完整姓名或公司名称"
+    example: "李四"
+    validation:
+      min_length: 2
+      max_length: 50
+    legal_importance: "high"
+    prompt: "请提供承租方的完整姓名或公司名称"
+    
+  lessee_id:
+    label: "承租方身份证号/统一社会信用代码"
+    type: "string"
+    required: true
+    description: "个人提供身份证号，公司提供统一社会信用代码"
+    example: "110101199002021234"
+    validation:
+      pattern: "^[0-9X]{15,18}$|^[0-9A-Z]{18}$"
+    legal_importance: "high"
+    prompt: "请提供承租方的身份证号（个人）或统一社会信用代码（公司）"
+    
+  lessee_address:
+    label: "承租方联系地址"
+    type: "string"
+    required: true
+    description: "承租方的详细联系地址"
+    example: "北京市海淀区XX路XX号"
+    legal_importance: "medium"
+    prompt: "请提供承租方的联系地址"
+    
+  lessee_phone:
+    label: "承租方联系电话"
+    type: "string"
+    required: true
+    description: "承租方的手机号码或固定电话"
+    example: "13900139000"
+    validation:
+      pattern: "^1[3-9]\\d{9}$|^0\\d{2,3}-?\\d{7,8}$"
+    legal_importance: "medium"
+    prompt: "请提供承租方的联系电话"
+  
+  # 房屋信息
+  property_address:
+    label: "房屋地址"
+    type: "string"
+    required: true
+    description: "租赁房屋的详细地址"
+    example: "北京市朝阳区XX小区X号楼X单元XXX室"
+    legal_importance: "high"
+    prompt: "请提供租赁房屋的详细地址（精确到门牌号）"
+    
+  property_area:
+    label: "房屋面积"
+    type: "number"
+    required: true
+    description: "房屋建筑面积，单位：平方米"
+    example: "80.5"
+    validation:
+      min: 10
+      max: 10000
+    unit: "平方米"
+    legal_importance: "medium"
+    prompt: "请提供房屋的建筑面积（平方米）"
+    
+  property_type:
+    label: "房屋用途"
+    type: "select"
+    required: true
+    description: "房屋的使用用途"
+    options:
+      - "住宅"
+      - "商业"
+      - "办公"
+      - "其他"
+    default: "住宅"
+    legal_importance: "medium"
+    prompt: "请选择房屋用途"
+    
+  property_structure:
+    label: "房屋结构"
+    type: "string"
+    required: false
+    description: "房屋的户型结构"
+    example: "三室两厅一卫"
+    legal_importance: "low"
+    prompt: "请描述房屋结构（如：三室两厅一卫）"
+    
+  property_facilities:
+    label: "房屋设施"
+    type: "text"
+    required: false
+    description: "房屋内的家具家电等设施清单"
+    example: "空调2台、冰箱1台、洗衣机1台、床2张、沙发1套"
+    legal_importance: "medium"
+    prompt: "请列出房屋内的主要设施（家具、家电等）"
+  
+  # 租赁条款
+  rent_amount:
+    label: "租金金额"
+    type: "number"
+    required: true
+    description: "每月租金金额，单位：元"
+    example: "5000"
+    validation:
+      min: 100
+      max: 1000000
+    unit: "元/月"
+    legal_importance: "high"
+    prompt: "请提供每月租金金额（元）"
+    
+  rent_payment_method:
+    label: "租金支付方式"
+    type: "select"
+    required: true
+    description: "租金的支付周期"
+    options:
+      - "月付"
+      - "季付"
+      - "半年付"
+      - "年付"
+    default: "月付"
+    legal_importance: "high"
+    prompt: "请选择租金支付方式"
+    
+  rent_payment_date:
+    label: "租金支付日期"
+    type: "string"
+    required: true
+    description: "每期租金的支付日期"
+    example: "每月5日前"
+    legal_importance: "high"
+    prompt: "请指定租金支付日期（如：每月5日前）"
+    
+  deposit_amount:
+    label: "押金金额"
+    type: "number"
+    required: true
+    description: "租赁押金金额，单位：元"
+    example: "5000"
+    validation:
+      min: 0
+      max: 1000000
+    unit: "元"
+    legal_importance: "high"
+    prompt: "请提供押金金额（元）"
+    
+  lease_start_date:
+    label: "租赁开始日期"
+    type: "date"
+    required: true
+    description: "租赁期开始的日期"
+    example: "2026年3月1日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供租赁开始日期（格式：2026年3月1日）"
+    
+  lease_end_date:
+    label: "租赁结束日期"
+    type: "date"
+    required: true
+    description: "租赁期结束的日期"
+    example: "2027年2月28日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供租赁结束日期（格式：2027年2月28日）"
+    
+  lease_duration:
+    label: "租赁期限"
+    type: "string"
+    required: true
+    description: "租赁的总期限"
+    example: "一年"
+    legal_importance: "high"
+    prompt: "请提供租赁期限（如：一年、两年）"
+    depends_on:
+      - lease_start_date
+      - lease_end_date
+  
+  # 其他条款
+  utilities_responsibility:
+    label: "水电费承担方"
+    type: "select"
+    required: true
+    description: "水电费等日常费用的承担方"
+    options:
+      - "承租方承担"
+      - "出租方承担"
+      - "双方协商"
+    default: "承租方承担"
+    legal_importance: "medium"
+    prompt: "请选择水电费等日常费用的承担方"
+    
+  property_tax_responsibility:
+    label: "物业费承担方"
+    type: "select"
+    required: true
+    description: "物业管理费的承担方"
+    options:
+      - "承租方承担"
+      - "出租方承担"
+      - "双方协商"
+    default: "承租方承担"
+    legal_importance: "medium"
+    prompt: "请选择物业管理费的承担方"
+    
+  maintenance_responsibility:
+    label: "维修责任"
+    type: "text"
+    required: false
+    description: "房屋及设施维修责任的约定"
+    example: "日常维修由承租方负责，重大维修由出租方负责"
+    legal_importance: "medium"
+    prompt: "请约定房屋及设施的维修责任"
+    
+  sublease_allowed:
+    label: "是否允许转租"
+    type: "select"
+    required: true
+    description: "是否允许承租方转租房屋"
+    options:
+      - "不允许"
+      - "经出租方同意后可以"
+      - "允许"
+    default: "不允许"
+    legal_importance: "high"
+    prompt: "请选择是否允许转租"
+    
+  breach_penalty:
+    label: "违约责任"
+    type: "text"
+    required: false
+    description: "违约责任的约定"
+    example: "任何一方违约，应向对方支付相当于一个月租金的违约金"
+    legal_importance: "high"
+    prompt: "请约定违约责任（如：违约金金额、计算方式等）"
+    
+  special_agreement:
+    label: "特殊约定"
+    type: "text"
+    required: false
+    description: "双方的其他特殊约定"
+    example: "承租方可养宠物，但需保持房屋清洁"
+    legal_importance: "low"
+    prompt: "请填写双方的其他特殊约定（如无可不填）"
+  
+  # 签署信息
+  contract_date:
+    label: "合同签订日期"
+    type: "date"
+    required: true
+    description: "合同签订的日期"
+    example: "2026年2月1日"
+    validation:
+      format: "YYYY年MM月DD日"
+    legal_importance: "high"
+    prompt: "请提供合同签订日期（格式：2026年2月1日）"
+    
+  signing_location:
+    label: "签订地点"
+    type: "string"
+    required: false
+    description: "合同签订的地点"
+    example: "北京市朝阳区"
+    legal_importance: "low"
+    prompt: "请提供合同签订地点（如无可不填）"
+
+# 法律效力要素
+legal_requirements:
+  essential_elements:
+    - field: "lessor_name"
+      description: "出租方必须明确"
+    - field: "lessee_name"
+      description: "承租方必须明确"
+    - field: "property_address"
+      description: "租赁标的物必须明确"
+    - field: "rent_amount"
+      description: "租金必须明确"
+    - field: "lease_start_date"
+      description: "租赁期限必须明确"
+    - field: "lease_end_date"
+      description: "租赁期限必须明确"
+  
+  signatures:
+    - party: "出租方"
+      field: "lessor_name"
+      required: true
+    - party: "承租方"
+      field: "lessee_name"
+      required: true
+  
+  date_requirement:
+    field: "contract_date"
+    required: true
+    description: "合同必须注明签订日期"
+  
+  legal_tips:
+    - "租赁期限超过6个月的，应当采用书面形式"
+    - "租赁期限不得超过20年，超过部分无效"
+    - "承租人经出租人同意，可以对租赁物进行改善或者增设他物"
+    - "出租人应当保证租赁物符合约定的用途"
+    - "承租人应当按照约定的方法使用租赁物"
+
+# 交互式问答流程
+interactive_flow:
+  steps:
+    - step: 1
+      title: "出租方信息"
+      fields:
+        - lessor_name
+        - lessor_id
+        - lessor_address
+        - lessor_phone
+      description: "请提供出租方的基本信息"
+      
+    - step: 2
+      title: "承租方信息"
+      fields:
+        - lessee_name
+        - lessee_id
+        - lessee_address
+        - lessee_phone
+      description: "请提供承租方的基本信息"
+      
+    - step: 3
+      title: "房屋信息"
+      fields:
+        - property_address
+        - property_area
+        - property_type
+        - property_structure
+        - property_facilities
+      description: "请提供租赁房屋的详细信息"
+      
+    - step: 4
+      title: "租金条款"
+      fields:
+        - rent_amount
+        - rent_payment_method
+        - rent_payment_date
+        - deposit_amount
+      description: "请提供租金相关条款"
+      
+    - step: 5
+      title: "租赁期限"
+      fields:
+        - lease_start_date
+        - lease_end_date
+        - lease_duration
+      description: "请提供租赁期限信息"
+      
+    - step: 6
+      title: "其他条款"
+      fields:
+        - utilities_responsibility
+        - property_tax_responsibility
+        - maintenance_responsibility
+        - sublease_allowed
+        - breach_penalty
+        - special_agreement
+      description: "请提供其他约定条款"
+      
+    - step: 7
+      title: "签署信息"
+      fields:
+        - contract_date
+        - signing_location
+      description: "请提供合同签署信息"
+
+# 模板文件
+template:
+  file: "templates/rental_contract.docx"
+  engine: "python-docx"
+  
+# 验证规则
+validation_rules:
+  - rule: "lease_end_date_after_start"
+    description: "租赁结束日期必须晚于开始日期"
+    fields:
+      - lease_start_date
+      - lease_end_date
+    
+  - rule: "deposit_reasonable"
+    description: "押金通常不超过3个月租金"
+    fields:
+      - deposit_amount
+      - rent_amount
+    warning: true
+    
+  - rule: "lease_duration_match"
+    description: "租赁期限应与开始结束日期匹配"
+    fields:
+      - lease_start_date
+      - lease_end_date
+      - lease_duration
+    warning: true

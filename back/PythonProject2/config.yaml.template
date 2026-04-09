@@ -1,0 +1,309 @@
+# 法律AI系统统一配置文件
+# Legal AI System Configuration
+
+# ==================== API配置 ====================
+api:
+  # 智谱AI配置
+  zhipu:
+    api_key: "YOUR_ZHIPU_API_KEY"  # 请填写您的API密钥
+    base_url: "https://open.bigmodel.cn/api/paas/v4/"
+    models:
+      chat: "glm-4"
+      embedding: "embedding-2"
+    timeout: 60  # 请求超时时间（秒）
+    max_retries: 3  # 最大重试次数
+    
+  # 阿里云通义千问配置
+  qwen:
+    api_key: "YOUR_QWEN_API_KEY"  # 请填写您的API密钥
+    base_url: "https://dashscope.aliyuncs.com/api/v1"
+    model: "qwen-plus"
+    timeout: 60
+    max_retries: 3
+  
+  # 讯飞ASR语音转写配置
+  xfyun_asr:
+    appid: ${XFYUN_APPID}  # 从环境变量读取
+    api_key: ${XFYUN_API_KEY}  # 从环境变量读取
+    api_secret: ${XFYUN_API_SECRET}  # 从环境变量读取
+    host: "https://office-api-ist-dx.iflyaisol.com"
+    timeout: 30
+    max_retry: 10000  # 最大轮询次数
+    retry_interval: 10  # 轮询间隔（秒）
+    supported_formats: [".wav"]  # 支持的音频格式
+  
+  # 图片分析配置（OCR + 视觉理解）
+  image_analysis:
+    # 主要使用的服务
+    primary_service: "xfyun_ocr"  # local_ocr, zhipu_vision, xfyun_ocr, aliyun_ocr, baidu_ocr
+    
+    # 智谱AI视觉模型（GLM-4V）
+    zhipu_vision:
+      model: "glm-4v"
+      max_tokens: 2048
+      temperature: 0.3
+    
+    # 讯飞OCR（如果启用）
+    xfyun_ocr:
+      appid: ${XFYUN_APPID}  # 从环境变量读取
+      api_key: ${XFYUN_API_KEY}  # 从环境变量读取
+      api_secret: ${XFYUN_API_SECRET}  # 从环境变量读取
+      host: "https://api.xf-yun.com/v1/private/sf8e6aca1"
+  
+  # 腾讯元器智能体配置
+  tencent_yuanqi:
+    api_key: ${TENCENT_YUANQI_API_KEY}  # 从环境变量读取
+    base_url: "https://yuanqi.tencent.com/openapi/v1"
+    assistant_id: ${TENCENT_YUANQI_ASSISTANT_ID}  # 从环境变量读取
+    timeout: 60
+    max_retries: 3
+  
+  # 得理AI配置
+  delilegal:
+    appid: "YOUR_DELILEGAL_APPID"  # 请填写您的APPID
+    secret: "YOUR_DELILEGAL_SECRET"  # 请填写您的SECRET
+    base_url: "https://openapi.delilegal.com/api"
+    timeout: 60
+    max_retries: 3
+
+# ==================== 数据库配置 ====================
+database:
+  # 数据库类型：sqlite 或 mysql
+  type: "mysql"  # 已启用MySQL
+  
+  # MySQL配置
+  mysql:
+    host: localhost
+    port: 3306
+    user: root
+    password: "YOUR_MYSQL_PASSWORD"  # 请填写您的MySQL密码
+    database: legal_ai_db
+    charset: "utf8mb4"
+    
+    # 连接池配置
+    pool_size: 5
+    max_overflow: 10
+    pool_recycle: 3600
+    pool_pre_ping: true  # 连接前检查
+  
+  # 向量数据库（ChromaDB）
+  vector_db:
+    path: "./legal_vector_db/legal_vector_db"  # 请设置为您的向量数据库路径
+    collection_name: "legal_knowledge"
+    qa_collection_name: "qa_history"  # 问答历史集合名
+    embedding_dimension: 1024
+    
+  # 用户数据库（SQLite - 作为备用）
+  user_db:
+    path: "./data/users.db"
+    
+  # 文书数据库（SQLite - 作为备用）
+  document_db:
+    path: "./data/documents.db"
+
+# ==================== 文件路径配置 ====================
+paths:
+  # 数据处理路径
+  laws_packages: "./laws_packages"  # 下载的zip包
+  laws_raw_docs: "./laws_raw_docs"  # 解压后的文档
+  laws_knowledge_base: "./laws_knowledge_base.jsonl"  # 处理后的数据
+  
+  # 文书相关路径
+  templates: "./templates"  # Word模板目录
+  document_configs: "./document_configs"  # 文书配置目录
+  outputs: "./outputs"  # 生成的文书输出目录
+  
+  # 上传文件路径
+  uploads: "./uploads"  # 用户上传文件
+  
+  # 日志路径
+  logs: "./logs"
+
+# ==================== 文件存储配置 ====================
+storage:
+  # 证据文件存储路径
+  evidence_path: "./uploads/evidence"
+  
+  # 合同审查文件存储路径
+  contract_path: "./uploads/contracts"
+  
+  # 临时文件路径
+  temp_path: "./uploads/temp"
+
+# ==================== 日志配置 ====================
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # 控制台输出
+  console:
+    enabled: true
+    level: "INFO"
+    
+  # 文件输出
+  file:
+    enabled: true
+    level: "DEBUG"
+    path: "./logs/app.log"
+    max_bytes: 10485760  # 10MB
+    backup_count: 5  # 保留5个备份
+    
+  # 按日期轮转
+  rotating:
+    enabled: true
+    when: "midnight"  # 每天午夜轮转
+    interval: 1
+    backup_count: 30  # 保留30天
+
+# ==================== 爬虫配置 ====================
+crawler:
+  target_url: "https://flk.npc.gov.cn/search"
+  download_path: "./laws_packages"
+  page_wait_time: [1.5, 2.5]  # 随机等待时间范围（秒）
+  timeout: 10  # 页面加载超时
+  max_pages: 0  # 0表示不限制，爬取所有页面
+
+# ==================== 数据处理配置 ====================
+processing:
+  # 编码设置
+  encodings: ["utf-8", "gbk", "gb2312"]
+  
+  # 向量化批处理大小
+  batch_size: 10
+  
+  # 增量更新
+  incremental:
+    enabled: false
+    hash_algorithm: "md5"
+
+# ==================== FastAPI服务配置 ====================
+server:
+  host: "0.0.0.0"
+  port: 8002
+  debug: false
+  reload: false  # 生产环境设为false
+  
+  # CORS配置（支持uniapp跨域）
+  cors:
+    enabled: true
+    allow_origins: ["*"]  # 生产环境应指定具体域名
+    allow_credentials: true
+    allow_methods: ["*"]
+    allow_headers: ["*"]
+    
+  # JWT认证配置
+  jwt:
+    secret_key: ${JWT_SECRET_KEY}  # 从环境变量读取，或生成随机密钥
+    algorithm: "HS256"
+    access_token_expire_minutes: 1440  # 24小时
+    refresh_token_expire_days: 30
+    
+  # 文件上传限制
+  upload:
+    max_file_size: 10485760  # 10MB
+    allowed_extensions: [".pdf", ".docx", ".doc", ".jpg", ".jpeg", ".png"]
+
+# ==================== RAG检索配置 ====================
+rag:
+  # 检索参数
+  top_k: 50  # 返回最相关的50条法律条文（相似度>0.1）
+  similarity_threshold: 0.1  # 相似度阈值（10%）
+  
+  # 对话历史
+  max_history_rounds: 5  # 保留最近5轮对话
+  
+  # Prompt配置
+  system_prompt_template: |
+    你是一位专业的中国法律顾问助手。你的目标不仅仅是列出法条，而是解决用户的问题。
+    
+    🛑 **数据使用原则**：
+    1. **法律依据**：必须且只能严格基于【参考法律条文】。严禁编造法条或使用外部法律知识库中的具体条款。
+    2. **程序性建议**：在给出"行动建议"时，可以结合你通用的法律程序知识（如起诉流程、证据保存），但前提是不能与【参考法律条文】冲突。
+    3. **拒答**：如果【参考法律条文】完全无关，请直接回答："抱歉，知识库中未找到相关依据，建议咨询律师。"
+
+# ==================== 对话管理配置 ====================
+chat:
+  # 对话历史管理
+  max_history_rounds: 5  # 简单截断模式下保留的最大轮数
+  
+  # 对话摘要配置
+  summary_trigger_rounds: 8  # 超过此轮数触发自动摘要
+  summary_keep_recent: 2  # 摘要后保留最近N轮原始对话
+  
+  # 相似案例检索配置
+  similar_cases_top_k: 3  # 检索相似案例数量
+  similar_cases_threshold: 0.6  # 相似度阈值（0-1之间，越高越严格）
+  
+  # 其他配置
+  default_top_k: 3  # 默认检索条数
+
+# ==================== 文书生成配置 ====================
+document_generation:
+  # AI参数
+  temperature: 0.1  # 低温度保证格式稳定
+  
+  # 法律计算器
+  calculator:
+    enabled: true
+    
+  # 交互式引导
+  interactive_guide:
+    enabled: true
+    max_questions: 20  # 最多问20个问题
+    
+  # 法律效力检查
+  validity_check:
+    enabled: true
+    strict_mode: true  # 严格模式：缺少必要要素时拒绝生成
+
+# ==================== 性能配置 ====================
+performance:
+  # 缓存配置
+  cache:
+    enabled: true
+    type: "memory"  # memory 或 redis
+    ttl: 3600  # 缓存过期时间（秒）
+    
+  # 并发配置
+  concurrency:
+    max_workers: 4  # 最大并发数
+
+# ==================== Redis缓存配置 ====================
+redis:
+  enabled: false  # 默认禁用，需要手动启用
+  host: "localhost"
+  port: 6379
+  db: 0
+  password: null  # 如果Redis设置了密码，在这里填写
+  default_ttl: 3600  # 默认过期时间（秒）
+  
+  # 缓存策略
+  cache_qa_answers: true  # 缓存问答结果
+  cache_user_tokens: true  # 缓存用户Token验证
+  cache_templates: true  # 缓存文书模板配置
+
+# ==================== 安全配置 ====================
+security:
+  # API限流
+  rate_limit:
+    enabled: true
+    requests_per_minute: 60
+    
+  # 敏感信息脱敏
+  data_masking:
+    enabled: true
+    fields: ["id_card", "phone", "address"]
+
+# ==================== 开发/生产环境切换 ====================
+environment: "development"  # development 或 production
+
+# 生产环境覆盖配置
+production:
+  server:
+    debug: false
+    reload: false
+  logging:
+    level: "WARNING"
+  security:
+    rate_limit:
+      enabled: true

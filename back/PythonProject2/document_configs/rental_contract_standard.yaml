@@ -1,0 +1,482 @@
+# 房屋租赁合同配置（政务标准版）
+# 参照国家市场监管总局2025年示范文本GF—2025—2614制定
+
+document_type: "rental_contract_standard"
+document_name: "房屋租赁合同"
+version: "2.0"
+standard: "国家市场监管总局示范文本GF—2025—2614"
+
+# 页面设置
+page_settings:
+  paper_size: "A4"
+  orientation: "portrait"
+  margins:
+    top: 3.7
+    bottom: 3.5
+    left: 2.8
+    right: 2.6
+  header: 1.5
+  footer: 2.5
+  binding: "left"
+  duplex: true
+
+# 字体设置
+font_settings:
+  default_font: "仿宋_GB2312"
+  default_size: 15
+  title_font: "黑体"
+  title_size: 15
+  subtitle_font: "楷体_GB2312"
+  subtitle_size: 15
+  number_font: "Times New Roman"
+
+# 段落设置
+paragraph_settings:
+  alignment: "justify"
+  first_line_indent: 2
+  space_before: 0
+  space_after: 0
+  line_spacing: 28
+  chars_per_line: 28
+  lines_per_page: 22
+
+# 文书字段定义
+fields:
+  # 出租方信息
+  - name: "lessor_type"
+    label: "出租方类型"
+    type: "select"
+    required: true
+    options:
+      - value: "individual"
+        label: "个人"
+      - value: "company"
+        label: "单位"
+
+  - name: "lessor_name"
+    label: "出租方姓名/单位名称"
+    type: "text"
+    required: true
+
+  - name: "lessor_id_number"
+    label: "公民身份号码/统一社会信用代码"
+    type: "text"
+    required: true
+    validation:
+      pattern: "^[0-9X]{18}$|^[0-9A-Z]{18}$"
+      message: "请输入正确的身份证号或统一社会信用代码"
+
+  - name: "lessor_address"
+    label: "住址/住所"
+    type: "text"
+    required: true
+
+  - name: "lessor_phone"
+    label: "联系电话"
+    type: "text"
+    required: true
+
+  # 承租方信息
+  - name: "lessee_type"
+    label: "承租方类型"
+    type: "select"
+    required: true
+    options:
+      - value: "individual"
+        label: "个人"
+      - value: "company"
+        label: "单位"
+
+  - name: "lessee_name"
+    label: "承租方姓名/单位名称"
+    type: "text"
+    required: true
+
+  - name: "lessee_id_number"
+    label: "公民身份号码/统一社会信用代码"
+    type: "text"
+    required: true
+
+  - name: "lessee_address"
+    label: "住址/住所"
+    type: "text"
+    required: true
+
+  - name: "lessee_phone"
+    label: "联系电话"
+    type: "text"
+    required: true
+
+  # 房屋基本情况
+  - name: "property_address"
+    label: "房屋坐落"
+    type: "text"
+    required: true
+    placeholder: "详细地址，精确到门牌号"
+
+  - name: "property_ownership_type"
+    label: "房屋权属"
+    type: "select"
+    required: true
+    options:
+      - value: "owner"
+        label: "所有权人"
+      - value: "lessee"
+        label: "承租人"
+
+  - name: "property_certificate_number"
+    label: "不动产权证号/租赁备案号"
+    type: "text"
+    required: true
+
+  - name: "property_usage"
+    label: "房屋用途"
+    type: "select"
+    required: true
+    options:
+      - value: "residential"
+        label: "住宅"
+      - value: "office"
+        label: "办公"
+      - value: "commercial"
+        label: "商业"
+
+  - name: "property_building_area"
+    label: "建筑面积（平方米）"
+    type: "number"
+    required: true
+
+  - name: "property_usable_area"
+    label: "使用面积（平方米）"
+    type: "number"
+    required: false
+
+  - name: "property_structure"
+    label: "房屋结构"
+    type: "select"
+    required: true
+    options:
+      - value: "框架"
+        label: "框架"
+      - value: "砖混"
+        label: "砖混"
+      - value: "钢混"
+        label: "钢混"
+      - value: "其他"
+        label: "其他"
+
+  - name: "property_layout"
+    label: "户型"
+    type: "text"
+    required: true
+    placeholder: "如：2室1厅1卫"
+
+  # 租赁期限
+  - name: "lease_start_date"
+    label: "租赁开始日期"
+    type: "date"
+    required: true
+
+  - name: "lease_end_date"
+    label: "租赁结束日期"
+    type: "date"
+    required: true
+
+  - name: "lease_months"
+    label: "租赁期限（月）"
+    type: "number"
+    required: true
+    validation:
+      max: 240
+      message: "租赁期限不得超过20年（240个月）"
+
+  - name: "has_rent_free_period"
+    label: "是否有免租期"
+    type: "select"
+    required: true
+    options:
+      - value: "yes"
+        label: "是"
+      - value: "no"
+        label: "否"
+
+  - name: "rent_free_start_date"
+    label: "免租期开始日期"
+    type: "date"
+    required: true
+    show_when: "has_rent_free_period == 'yes'"
+
+  - name: "rent_free_end_date"
+    label: "免租期结束日期"
+    type: "date"
+    required: true
+    show_when: "has_rent_free_period == 'yes'"
+
+  - name: "rent_free_days"
+    label: "免租期天数"
+    type: "number"
+    required: true
+    show_when: "has_rent_free_period == 'yes'"
+
+  # 租金及支付方式
+  - name: "monthly_rent"
+    label: "月租金（元）"
+    type: "number"
+    required: true
+
+  - name: "monthly_rent_chinese"
+    label: "月租金大写"
+    type: "text"
+    required: true
+    placeholder: "如：壹万贰仟叁佰肆拾伍元整"
+
+  - name: "payment_cycle"
+    label: "租金支付周期"
+    type: "select"
+    required: true
+    options:
+      - value: "monthly"
+        label: "按月"
+      - value: "quarterly"
+        label: "按季"
+      - value: "yearly"
+        label: "按年"
+
+  - name: "payment_date"
+    label: "每期支付日期"
+    type: "number"
+    required: true
+    min: 1
+    max: 31
+    placeholder: "每期首月的第几日"
+
+  - name: "bank_name"
+    label: "收款银行"
+    type: "text"
+    required: true
+
+  - name: "bank_account"
+    label: "收款账号"
+    type: "text"
+    required: true
+
+  - name: "rent_adjustable"
+    label: "租金是否可调整"
+    type: "select"
+    required: true
+    options:
+      - value: "yes"
+        label: "可调整"
+      - value: "no"
+        label: "不可调整"
+
+  - name: "rent_adjustment_method"
+    label: "租金调整方式"
+    type: "textarea"
+    required: true
+    show_when: "rent_adjustable == 'yes'"
+    placeholder: "说明调整条件、幅度、时间等"
+
+  - name: "deposit_amount"
+    label: "押金金额（元）"
+    type: "number"
+    required: true
+
+  - name: "deposit_amount_chinese"
+    label: "押金金额大写"
+    type: "text"
+    required: true
+
+  - name: "deposit_payment_days"
+    label: "押金支付期限（天）"
+    type: "number"
+    required: true
+    default: 3
+
+  - name: "deposit_refund_days"
+    label: "押金退还期限（天）"
+    type: "number"
+    required: true
+    default: 7
+
+  # 相关费用承担
+  - name: "lessor_expenses"
+    label: "出租方承担费用"
+    type: "textarea"
+    required: true
+    placeholder: "如：房屋主体结构维修费用、房屋权属相关费用"
+
+  - name: "lessee_expenses"
+    label: "承租方承担费用"
+    type: "textarea"
+    required: true
+    default: "水电费、物业费、燃气费、网络费、有线电视费、垃圾清运费、房屋室内附属设施维修费用（自然损耗除外）"
+
+  # 房屋维修与使用
+  - name: "lessor_repair_days"
+    label: "出租方维修期限（天）"
+    type: "number"
+    required: true
+    default: 7
+
+  - name: "lessee_repair_days"
+    label: "承租方修复期限（天）"
+    type: "number"
+    required: true
+    default: 7
+
+  - name: "decoration_allowed"
+    label: "是否允许装修改造"
+    type: "select"
+    required: true
+    options:
+      - value: "yes"
+        label: "允许"
+      - value: "no"
+        label: "不允许"
+
+  - name: "decoration_notice_days"
+    label: "装修提前通知天数"
+    type: "number"
+    required: true
+    show_when: "decoration_allowed == 'yes'"
+    default: 15
+
+  # 转租、转让与抵押
+  - name: "sublease_allowed"
+    label: "是否允许转租"
+    type: "select"
+    required: true
+    options:
+      - value: "yes"
+        label: "允许"
+      - value: "no"
+        label: "不允许"
+
+  - name: "sublease_notice_days"
+    label: "转租提前通知天数"
+    type: "number"
+    required: true
+    show_when: "sublease_allowed == 'yes'"
+    default: 30
+
+  - name: "transfer_notice_days"
+    label: "房屋转让提前通知天数"
+    type: "number"
+    required: true
+    default: 30
+
+  - name: "mortgage_notice_days"
+    label: "房屋抵押提前通知天数"
+    type: "number"
+    required: true
+    default: 30
+
+  - name: "mortgage_termination_notice_days"
+    label: "抵押导致终止提前通知天数"
+    type: "number"
+    required: true
+    default: 60
+
+  # 违约责任
+  - name: "late_delivery_days"
+    label: "逾期交付超过天数视为违约"
+    type: "number"
+    required: true
+    default: 15
+
+  - name: "late_payment_days"
+    label: "逾期支付租金超过天数视为违约"
+    type: "number"
+    required: true
+    default: 15
+
+  - name: "arrears_amount"
+    label: "拖欠费用累计超过金额视为违约（元）"
+    type: "number"
+    required: true
+    default: 5000
+
+  - name: "breach_penalty_multiplier"
+    label: "违约金倍数（月租金的倍数）"
+    type: "number"
+    required: true
+    default: 2
+
+  - name: "early_termination_notice_days"
+    label: "提前解除合同通知天数"
+    type: "number"
+    required: true
+    default: 30
+
+  # 其他约定
+  - name: "other_agreements"
+    label: "其他约定"
+    type: "textarea"
+    required: false
+    placeholder: "如有其他约定事项，请在此填写"
+
+  # 签署信息
+  - name: "signing_date"
+    label: "签订日期"
+    type: "date"
+    required: true
+    default: "today"
+
+# 法律效力检查规则
+legal_validity_rules:
+  - rule: "双方信息完整性"
+    check: "lessor_name and lessor_id_number and lessee_name and lessee_id_number"
+    message: "出租方和承租方基本信息必须完整填写"
+    severity: "error"
+
+  - rule: "房屋权属证明"
+    check: "property_certificate_number"
+    message: "必须提供不动产权证号或租赁备案号"
+    severity: "error"
+
+  - rule: "租赁期限合法性"
+    check: "lease_months <= 240"
+    message: "租赁期限不得超过20年"
+    severity: "error"
+
+  - rule: "租金约定明确性"
+    check: "monthly_rent > 0 and payment_cycle and payment_date"
+    message: "租金金额、支付周期、支付日期必须明确"
+    severity: "error"
+
+  - rule: "押金约定"
+    check: "deposit_amount >= 0"
+    message: "押金金额必须明确"
+    severity: "warning"
+
+  - rule: "费用承担明确性"
+    check: "lessor_expenses and lessee_expenses"
+    message: "双方费用承担必须明确约定"
+    severity: "warning"
+
+# 智能提示
+smart_tips:
+  - condition: "property_usage == 'residential'"
+    tip: "住宅用房不得用于经营性活动，否则可能违反相关规定"
+
+  - condition: "lease_months > 12"
+    tip: "租赁期限超过1年的，建议办理租赁备案登记"
+
+  - condition: "sublease_allowed == 'yes'"
+    tip: "允许转租的，建议明确转租条件、程序及出租方的审批权"
+
+  - condition: "decoration_allowed == 'yes'"
+    tip: "允许装修的，建议明确装修标准、审批程序及租赁期满后的处理方式"
+
+  - condition: "always"
+    tip: "建议双方在签订合同前，实地查看房屋现状，核实房屋权属证明"
+
+# 打印递交说明
+print_instructions:
+  - "本合同需打印在A4纸上，严格遵循国家政务公文格式"
+  - "甲乙双方各执1份，如需递交相关窗口（如租赁备案），需额外提交1份原件"
+  - "双方签字（盖章）后生效"
+  - "所有空白处需如实填写，无相关内容的填写'无'，不得留空"
+  - "涉及金额、日期的，需填写完整，不得涂改"
+  - "建议附上房屋产权证复印件、双方身份证明复印件作为附件"
