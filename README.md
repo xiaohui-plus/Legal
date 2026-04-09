@@ -58,8 +58,8 @@
 
 1. **克隆项目**
 ```bash
-git clone <repository-url>
-cd legal-ai-assistant
+git clone https://github.com/xiaohui-plus/Legal.git
+cd Legal
 ```
 
 2. **安装后端依赖**
@@ -95,7 +95,7 @@ python -m http.server 8080
 ## 📁 项目结构
 
 ```
-legal-ai-assistant/
+Legal/
 ├── back/              # 后端代码
 │   └── PythonProject2/
 │       ├── api/        # FastAPI应用
@@ -209,9 +209,9 @@ npm test
 
 ## 📞 联系方式
 
-- 项目主页: [GitHub Repository]
-- 问题反馈: [Issues]
-- 邮箱: [your-email@example.com]
+- 项目主页: [https://github.com/xiaohui-plus/Legal](https://github.com/xiaohui-plus/Legal)
+- 问题反馈: [https://github.com/xiaohui-plus/Legal/issues](https://github.com/xiaohui-plus/Legal/issues)
+- 邮箱: 2193180200@qq.com
 
 ---
 
