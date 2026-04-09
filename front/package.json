@@ -1,0 +1,29 @@
+{
+  "name": "legal-ai-frontend",
+  "version": "1.0.0",
+  "description": "智能法律咨询与证据分析系统 - 前端项目",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "dev": "python -m http.server 8080",
+    "test": "echo \"No tests specified yet\" && exit 0"
+  },
+  "keywords": [
+    "legal",
+    "ai",
+    "evidence",
+    "analysis",
+    "law"
+  ],
+  "author": "Legal AI Team",
+  "license": "PRIVATE",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/legal-ai-frontend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/legal-ai-frontend/issues"
+  },
+  "homepage": "https://github.com/your-org/legal-ai-frontend#readme"
+}

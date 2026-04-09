@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法智AI助手 - 法律文书生成</title>
+    
+    <!-- 全局样式 -->
+    <link rel="stylesheet" href="../css/global-styles.css">
+    
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .form-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e40af;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: white;
+            color: #1f2937;
+        }
+
+        .btn:hover {
+            background-color: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .result-box {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            min-height: 300px;
+            background-color: #ffffff;
+            white-space: pre-wrap;
+            line-height: 1.7;
+            font-size: 14px;
+            color: #1f2937;
+        }
+
+        .result-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1f2937;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e5e7eb;
+            border-top-color: #1e40af;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+            .form-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div style="position: relative; margin-bottom: 20px;">
+        <button class="btn" onclick="goBack()" style="padding: 8px 16px; font-size: 13px;">
+            <img src="../images/返回.svg" alt="返回" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;">
+            返回
+        </button>
+        <div class="title" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center;">
+            <img src="../images/logo.png" alt="法智AI" style="width: 40px; height: 40px; margin-right: 8px;">
+            法智AI
+        </div>
+    </div>
+    <div class="subtitle">智能法律文书自动生成系统 | 安全、专业、高效</div>
+
+    <div class="form-box">
+        <div class="form-group">
+            <label>文书类型</label>
+            <select id="docType">
+                <option value="借条">借条</option>
+                <option value="欠条">欠条</option>
+                <option value="买卖合同">买卖合同</option>
+                <option value="租赁合同">租赁合同</option>
+                <option value="离婚协议">离婚协议</option>
+                <option value="民事起诉状">民事起诉状</option>
+                <option value="答辩状">答辩状</option>
+                <option value="授权委托书">授权委托书</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>甲方（姓名/公司）</label>
+            <input type="text" id="partyA" placeholder="请输入甲方全称">
+        </div>
+
+        <div class="form-group">
+            <label>乙方（姓名/公司）</label>
+            <input type="text" id="partyB" placeholder="请输入乙方全称">
+        </div>
+
+        <div class="form-group">
+            <label>身份证号/统一社会信用代码</label>
+            <input type="text" id="idCard" placeholder="选填，用于正式文书">
+        </div>
+
+        <div class="form-group">
+            <label>联系电话</label>
+            <input type="text" id="phone" placeholder="选填">
+        </div>
+
+        <div class="form-group">
+            <label>住址/住所地</label>
+            <input type="text" id="address" placeholder="选填">
+        </div>
+
+        <div class="form-group full-width">
+            <label>核心事项/事由（请简单描述）</label>
+            <textarea id="content" placeholder="例如：甲方向乙方借款人民币50000元，约定于2026年12月31日前归还……"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>签订日期</label>
+            <input type="date" id="signDate">
+        </div>
+
+        <div class="form-group">
+            <label>约定履行日期（选填）</label>
+            <input type="date" id="performDate">
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn btn-primary" onclick="generateDoc()">
+            <img src="../images/文书生成.svg" alt="生成文书" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;">
+            AI生成文书
+        </button>
+        <button class="btn btn-success" onclick="copyDoc()">
+            <img src="../images/查看.svg" alt="复制" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;">
+            复制到剪贴板
+        </button>
+        <button class="btn btn-warning" onclick="downloadDoc()">
+            <img src="../images/下载.svg" alt="下载" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;">
+            下载TXT文件
+        </button>
+        <button class="btn btn-default" onclick="clearAll()">
+            <img src="../images/清空.svg" alt="清空" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;">
+            清空全部
+        </button>
+    </div>
+
+    <div class="result-title">
+        <img src="../images/文件.svg" alt="生成结果预览" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px;">
+        生成结果预览
+    </div>
+    <div class="result-box" id="resultArea">
+        请填写信息后点击【AI生成文书】按钮，系统将自动生成标准法律文书。
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:8001';
+    
+    // 返回上一页
+    function goBack() {
+        window.history.back();
+    }
+
+    // 自动填充当前日期
+    window.onload = function() {
+        let today = new Date().toISOString().split('T')[0];
+        document.getElementById('signDate').value = today;
+    }
+
+    // 显示加载中
+    function showLoading() {
+        const loadingOverlay = document.createElement('div');
+        loadingOverlay.className = 'loading-overlay';
+        loadingOverlay.innerHTML = `
+            <div class="loading-spinner"></div>
+            <div class="loading-text">AI正在生成法律文书，请稍候...</div>
+        `;
+        document.body.appendChild(loadingOverlay);
+    }
+
+    // 隐藏加载中
+    function hideLoading() {
+        const loadingOverlay = document.querySelector('.loading-overlay');
+        if (loadingOverlay) {
+            loadingOverlay.remove();
+        }
+    }
+
+    // 显示提示信息
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type} toast-show`;
+        toast.innerHTML = `
+            <span class="toast-icon">${type === 'success' ? '✓' : '✗'}</span>
+            <span class="toast-message">${message}</span>
+        `;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.remove('toast-show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // 生成法律文书
+    async function generateDoc() {
+        let type = document.getElementById('docType').value;
+        let a = document.getElementById('partyA').value;
+        let b = document.getElementById('partyB').value;
+        let id = document.getElementById('idCard').value;
+        let phone = document.getElementById('phone').value;
+        let addr = document.getElementById('address').value;
+        let content = document.getElementById('content').value;
+        let signDate = document.getElementById('signDate').value;
+        let performDate = document.getElementById('performDate').value;
+
+        if (!a || !b || !content) {
+            showToast('请填写：甲方、乙方、核心事项！', 'error');
+            return;
+        }
+
+        showLoading();
+
+        try {
+            const token = localStorage.getItem('token');
+            const headers = {
+                'Content-Type': 'application/json'
+            };
+            
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+
+            const response = await fetch(`${API_BASE}/api/document/generate`, {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify({
+                    doc_type: type,
+                    party_a: a,
+                    party_b: b,
+                    id_card: id,
+                    phone: phone,
+                    address: addr,
+                    content: content,
+                    sign_date: signDate,
+                    perform_date: performDate
+                })
+            });
+
+            const data = await response.json();
+            
+            if (data.code === 200) {
+                document.getElementById('resultArea').innerText = data.data.document;
+                showToast('法律文书生成成功！');
+            } else {
+                throw new Error(data.message || '生成失败');
+            }
+        } catch (error) {
+            console.error('生成法律文书失败:', error);
+            
+            // 如果后端API不可用，使用本地模板作为备用
+            if (error.message.includes('Failed to fetch')) {
+                generateDocWithTemplate(type, a, b, id, phone, addr, content, signDate, performDate);
+                showToast('网络连接失败，已使用本地模板生成', 'warning');
+            } else {
+                showToast('生成失败：' + error.message, 'error');
+            }
+        } finally {
+            hideLoading();
+        }
+    }
+
+    // 使用本地模板生成文书（备用方案）
+    function generateDocWithTemplate(type, a, b, id, phone, addr, content, signDate, performDate) {
+        let doc = "";
+
+        // 借条模板
+        if (type === "借条") {
+            doc = `
+借条
+
+今借到 ${b} 人民币（大写）：________________元整，小写：￥________________元。
+借款用途：${content}
+借款日期：${signDate}
+还款日期：${performDate || "双方另行约定"}
+
+借款人（甲方）：${a}
+身份证号：${id || "无"}
+联系电话：${phone || "无"}
+住址：${addr || "无"}
+
+出借人（乙方）：${b}
+
+双方约定：本借条具有法律效力，借款人应按期归还，逾期未还需承担违约责任。
+
+签订日期：${signDate}
+            `;
+        }
+
+        // 欠条模板
+        else if (type === "欠条") {
+            doc = `
+欠条
+
+今欠 ${b} 款项人民币（大写）：________________元整，小写：￥________________元。
+欠款事由：${content}
+承诺于 ${performDate || "立即"} 付清。
+
+欠款人（甲方）：${a}
+身份证号：${id || "无"}
+联系电话：${phone || "无"}
+住址：${addr || "无"}
+
+债权人（乙方）：${b}
+
+本欠条一式两份，双方各执一份，签字生效。
+
+签订日期：${signDate}
+            `;
+        }
+
+        // 民事起诉状模板
+        else if (type === "民事起诉状") {
+            doc = `
+民事起诉状
+
+原告：${a}
+身份证号：${id || "无"}
+住址：${addr || "无"}
+联系电话：${phone || "无"}
+
+被告：${b}
+
+诉讼请求：
+1. 请求依法判令被告${content}；
+2. 本案诉讼费用由被告承担。
+
+事实与理由：
+简述事实经过：________________________________________________
+______________________________________________________________
+
+为维护原告合法权益，特向贵院提起诉讼，望判如所请。
+
+此致
+____________人民法院
+
+具状人：${a}
+日期：${signDate}
+            `;
+        }
+
+        // 通用模板
+        else {
+            doc = `
+${type}
+
+甲方：${a}
+身份证号/统一信用代码：${id || "无"}
+联系电话：${phone || "无"}
+住址：${addr || "无"}
+
+乙方：${b}
+
+根据《中华人民共和国民法典》及相关法律法规，甲乙双方本着平等自愿、公平诚信原则，订立本${type}。
+
+一、约定内容：
+${content}
+
+二、履行期限：${performDate || "双方协商确定"}
+
+三、本合同自双方签字之日起生效，一式两份，具有同等法律效力。
+
+甲方（签字/盖章）：__________
+乙方（签字/盖章）：__________
+
+签订日期：${signDate}
+            `;
+        }
+
+        document.getElementById('resultArea').innerText = doc;
+    }
+
+    // 复制文书
+    function copyDoc() {
+        let text = document.getElementById('resultArea').innerText;
+        if (text === '请填写信息后点击【AI生成文书】按钮，系统将自动生成标准法律文书。') {
+            showToast('没有可复制的内容', 'error');
+            return;
+        }
+        
+        navigator.clipboard.writeText(text).then(() => {
+            showToast('复制成功！可直接粘贴到Word/文档中');
+        }).catch(() => {
+            showToast('复制失败', 'error');
+        });
+    }
+
+    // 下载文书
+    function downloadDoc() {
+        let text = document.getElementById('resultArea').innerText;
+        if (text === '请填写信息后点击【AI生成文书】按钮，系统将自动生成标准法律文书。') {
+            showToast('没有可下载的内容', 'error');
+            return;
+        }
+        
+        let blob = new Blob([text], { type: "text/plain" });
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement("a");
+        a.href = url;
+        a.download = "法律文书_" + new Date().getTime() + ".txt";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('下载成功！');
+    }
+
+    // 清空
+    function clearAll() {
+        document.getElementById('partyA').value = "";
+        document.getElementById('partyB').value = "";
+        document.getElementById('idCard').value = "";
+        document.getElementById('phone').value = "";
+        document.getElementById('address').value = "";
+        document.getElementById('content').value = "";
+        document.getElementById('performDate').value = "";
+        document.getElementById('resultArea').innerText = "请填写信息后点击【AI生成文书】按钮，系统将自动生成标准法律文书。";
+        showToast('已清空所有内容');
+    }
+</script>
+
+</body>
+</html>

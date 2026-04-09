@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>证据详情</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 遮罩层 */
+        .evidence-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.2s ease;
+        }
+
+        /* 弹窗主体 */
+        .evidence-modal {
+            width: 900px;
+            max-width: 95vw;
+            max-height: 85vh;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: zoomIn 0.25s ease;
+        }
+
+        /* 头部 */
+        .modal-header {
+            padding: 16px 24px;
+            background: #2d57a2;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            border-radius: 50%;
+        }
+        .close-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* 内容区 */
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* 信息块 */
+        .evidence-item {
+            margin-bottom: 20px;
+        }
+        .evidence-label {
+            display: inline-block;
+            min-width: 110px;
+            font-weight: bold;
+            color: #2d57a2;
+        }
+        .evidence-value {
+            color: #333;
+        }
+
+        /* 证据内容卡片 */
+        .evidence-content {
+            background: #f7f9fc;
+            border: 1px solid #e4ebf5;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 10px;
+            white-space: pre-line;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        /* 附件预览 */
+        .evidence-attach {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .attach-item {
+            padding: 8px 14px;
+            background: #eef5ff;
+            border: 1px solid #c6d8f7;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .attach-item:hover {
+            background: #d7e7ff;
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 证据详情弹窗 -->
+<div class="evidence-modal-overlay" id="modal">
+    <div class="evidence-modal">
+        <div class="modal-header">
+            <span>证据详情</span>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="evidence-item">
+                <span class="evidence-label">证据编号：</span>
+                <span class="evidence-value">EV-20260407-00128</span>
+            </div>
+            <div class="evidence-item">
+                <span class="evidence-label">证据名称：</span>
+                <span class="evidence-value">电子数据取证记录</span>
+            </div>
+            <div class="evidence-item">
+                <span class="evidence-label">证据类型：</span>
+                <span class="evidence-value">电子证据 / PDF文档</span>
+            </div>
+            <div class="evidence-item">
+                <span class="evidence-label">提交时间：</span>
+                <span class="evidence-value">2026-04-07 14:23:15</span>
+            </div>
+            <div class="evidence-item">
+                <span class="evidence-label">提交人：</span>
+                <span class="evidence-value">系统管理员</span>
+            </div>
+            <div class="evidence-item">
+                <span class="evidence-label">证据状态：</span>
+                <span class="evidence-value" style="color:#009933;">已核验 · 有效</span>
+            </div>
+
+            <div class="evidence-item" style="margin-top:24px;">
+                <span class="evidence-label">证据内容：</span>
+                <div class="evidence-content">
+                    该证据为系统自动采集的电子数据，来源合法，内容真实完整。
+                    数据采集时间：2026-04-07 10:15:22
+                    采集设备标识：DEVICE-PC-202603
+                    数据哈希校验值：SHA256: a1b2c3d4e5f67890...
+
+                    内容描述：
+                    1. 包含完整操作日志记录；
+                    2. 含相关文件原始版本及修改痕迹；
+                    3. 已通过防篡改校验，未发现伪造、篡改痕迹。
+
+                    备注：本证据可作为案件调查、审理依据使用。
+                </div>
+            </div>
+
+            <div class="evidence-item">
+                <span class="evidence-label">相关附件：</span>
+                <div class="evidence-attach">
+                    <div class="attach-item">取证记录.pdf</div>
+                    <div class="attach-item">操作日志.xlsx</div>
+                    <div class="attach-item">截图证据.png</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+    // 点击遮罩关闭
+    document.getElementById('modal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+</script>
+
+</body>
+</html>
